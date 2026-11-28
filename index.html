@@ -3,36 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Imagine English — English Buddies Vocabulary &amp; Spelling Challenge</title>
+  <title>Imagine English — English Buddies Vocabulary &amp; Spelling Challenge (Prep)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    /* Theme & visual tokens for Imagine English Zoom competitions */
+    /* Theme & visual tokens for Imagine English Zoom & preparation sessions */
     :root {
       --ie-navy: #0f294a;
       --ie-sky: #0284c7;
       --ie-gold: #eab308;
     }
 
+    html,
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: linear-gradient(160deg, #eff6ff 0%, #f8fafc 48%, #fefce8 100%);
       color: #0f172a;
       min-height: 100vh;
+      max-width: 100%;
       overflow-x: hidden;
     }
 
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
     .game-card {
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.98);
       border: 1px solid #e2e8f0;
-      box-shadow: 0 12px 32px -14px rgba(15, 41, 74, 0.14);
+      box-shadow: 0 10px 26px -14px rgba(15, 41, 74, 0.14);
     }
 
     .hero-identity-banner {
       background: linear-gradient(125deg, #0f294a 0%, #0c4a6e 58%, #1e3a8a 100%);
-      box-shadow: 0 16px 34px -14px rgba(15, 41, 74, 0.35);
+      box-shadow: 0 14px 30px -14px rgba(15, 41, 74, 0.34);
     }
 
     .btn-primary-ie {
@@ -100,65 +109,113 @@
   </style>
 </head>
 <body class="flex flex-col min-h-screen antialiased selection:bg-sky-200 selection:text-slate-900">
-  <!-- Top Navigation & Branding Header -->
+  <!-- Compact Top Navigation & Branding Header -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
       <!-- Brand Identity + Logo -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-slate-900 border border-amber-300/70 flex items-center justify-center overflow-hidden shrink-0">
-          <img
-            id="brand-logo-img"
-            src="https://placehold.co/96x96/0f294a/facc15?text=IE&font=inter"
-            alt="Imagine English Logo"
-            class="w-full h-full object-cover"
-            onerror="this.onerror=null; this.src='https://placehold.co/96x96/0f294a/facc15?text=IE';"
-          />
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full">
-              Recall Only • Module 1 • Level A1
-            </span>
-            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
-              English Buddies Vocabulary &amp; Spelling Challenge
-            </h1>
+      <div class="flex items-center justify-between lg:justify-start gap-2.5 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 border border-amber-300/70 flex items-center justify-center overflow-hidden shrink-0">
+            <img
+              id="brand-logo-img"
+              src="https://placehold.co/96x96/0f294a/facc15?text=IE&font=inter"
+              alt="Imagine English Logo"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null; this.src='https://placehold.co/96x96/0f294a/facc15?text=IE';"
+            />
           </div>
-          <p class="text-xs text-slate-500 truncate">
-            Designed by <strong class="text-slate-700 font-semibold">Anastâncio Ariel Macuácua</strong> • Imagine Skill Coaching &amp; Consulting
-          </p>
+          <div class="min-w-0 leading-tight">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full">
+                Prep + Hints • Mod 1 • A1
+              </span>
+              <h1 class="text-xs sm:text-base font-extrabold text-slate-900 truncate">
+                English Buddies Vocabulary &amp; Spelling Challenge
+              </h1>
+            </div>
+            <p class="hidden sm:block text-[11px] text-slate-500 truncate mt-0.5">
+              Designed by <strong class="text-slate-700 font-semibold">Anastâncio Ariel Macuácua</strong> • Imagine Skill Coaching &amp; Consulting
+            </p>
+          </div>
+        </div>
+
+        <!-- Compact Mobile Utility Cluster -->
+        <div class="flex items-center gap-1 lg:hidden shrink-0">
+          <button
+            id="btn-toggle-hints-mobile"
+            type="button"
+            class="px-2 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-50 text-amber-950 border border-amber-300 transition"
+            title="Toggle Preparation Hints"
+          >
+            💡 Hints
+          </button>
+          <button
+            id="btn-open-leaderboard-mobile"
+            type="button"
+            class="px-2 py-1.5 rounded-xl text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-300 transition"
+            title="Standings"
+          >
+            🏆
+          </button>
+          <button
+            id="btn-toggle-host-drawer-mobile"
+            type="button"
+            class="px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 transition"
+            title="Host Sync"
+          >
+            ⚙️
+          </button>
+          <button
+            id="btn-toggle-sound-mobile"
+            type="button"
+            class="px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-white text-slate-700 border border-slate-200 transition"
+            title="Toggle sound"
+          >
+            🔊
+          </button>
         </div>
       </div>
 
-      <!-- Game Mode Tabs & Utility Buttons -->
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <nav aria-label="Game Modes" class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 flex-wrap">
+      <!-- Mode Switcher & Desktop Utility Buttons -->
+      <div class="flex items-center justify-between lg:justify-end gap-1.5 sm:gap-2 flex-wrap">
+        <nav aria-label="Game Modes" class="w-full sm:w-auto flex items-center bg-slate-100 p-0.5 sm:p-1 rounded-xl border border-slate-200">
           <button
             id="tab-spelling"
             type="button"
-            class="mode-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+            class="mode-tab flex-1 sm:flex-initial px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition"
           >
-            Buddy Spelling &amp; Meaning
+            Spelling &amp; Meaning
           </button>
           <button
             id="tab-spontaneity"
             type="button"
-            class="mode-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+            class="mode-tab flex-1 sm:flex-initial px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition"
           >
             20-Sentence Builder
           </button>
           <button
             id="tab-lightning"
             type="button"
-            class="mode-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+            class="mode-tab flex-1 sm:flex-initial px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition"
           >
-            Lightning Round
+            Lightning (60s)
           </button>
         </nav>
 
         <button
+          id="btn-toggle-hints"
+          type="button"
+          class="hidden lg:inline-flex px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition items-center gap-1"
+          title="Toggle Preparation Hints vs. Recall-Only Test"
+        >
+          <span>💡</span>
+          <span id="label-hints-mode">Hints: On</span>
+        </button>
+
+        <button
           id="btn-open-leaderboard"
           type="button"
-          class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition flex items-center gap-1.5"
+          class="hidden lg:inline-flex px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition items-center gap-1.5"
         >
           <span>🏆</span>
           <span>Standings</span>
@@ -167,7 +224,7 @@
         <button
           id="btn-toggle-host-drawer"
           type="button"
-          class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition flex items-center gap-1.5"
+          class="hidden lg:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition items-center gap-1.5"
           aria-expanded="false"
           aria-controls="host-sync-panel"
         >
@@ -178,7 +235,7 @@
         <button
           id="btn-toggle-sound"
           type="button"
-          class="px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition"
+          class="hidden lg:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition"
           title="Toggle sound effects"
         >
           🔊 Sound: On
@@ -192,48 +249,48 @@
     id="toast-banner"
     role="status"
     aria-live="polite"
-    class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 text-xs sm:text-sm font-medium shadow-xl border border-slate-700"
+    class="hidden fixed bottom-4 right-4 left-4 sm:left-auto z-50 sm:max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-2.5 text-xs sm:text-sm font-medium shadow-xl border border-slate-700"
   ></div>
 
   <!-- Main Workspace -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-5 space-y-3 sm:space-y-4">
     <!-- PROMINENT COMPETITOR DISPLAY BADGE RIGHT NEXT TO POINTS EARNED -->
     <section
       aria-label="Active Competitor Badge and Points Earned"
-      class="hero-identity-banner rounded-3xl p-5 sm:p-6 text-white"
+      class="hero-identity-banner rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 text-white"
     >
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
         <!-- Large Prominent Competitor Badge -->
-        <div class="min-w-0 space-y-2">
-          <div class="flex items-center gap-2 flex-wrap">
+        <div class="min-w-0 space-y-1.5">
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
             <span
               id="banner-mode-type-pill"
-              class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-300 text-slate-950"
+              class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950"
             >
               SOLO PLAYER
             </span>
             <span
               id="banner-id-pill"
-              class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-white/15 text-sky-100 border border-white/15"
+              class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-white/15 text-sky-100 border border-white/15"
             >
               ID: SOLO-MARIA
             </span>
             <span
               id="banner-sub-identity"
-              class="text-xs font-medium text-sky-200"
+              class="text-[11px] sm:text-xs font-medium text-sky-200 truncate"
             >
               Individual Competitor
             </span>
           </div>
 
-          <div class="flex items-center gap-3 flex-wrap">
-            <span class="text-xs uppercase tracking-widest text-sky-300 font-bold shrink-0">
+          <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+            <span class="text-[11px] uppercase tracking-widest text-sky-300 font-bold shrink-0">
               Competing Now:
             </span>
-            <div class="inline-flex items-center rounded-2xl bg-white/12 border border-white/25 px-4 py-1.5 max-w-full">
+            <div class="inline-flex items-center rounded-xl sm:rounded-2xl bg-white/12 border border-white/25 px-3 py-1 max-w-full">
               <h2
                 id="banner-prominent-name"
-                class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white break-words"
+                class="text-xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white break-words"
               >
                 Maria
               </h2>
@@ -242,35 +299,35 @@
         </div>
 
         <!-- Points Earned Counter + Streak & Words Done -->
-        <div class="flex flex-wrap sm:flex-nowrap items-stretch gap-3 shrink-0">
-          <div class="rounded-2xl bg-white text-slate-900 px-5 py-3.5 min-w-[172px] shadow-md flex flex-col justify-between">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+        <div class="flex flex-wrap sm:flex-nowrap items-stretch gap-2 sm:gap-3 shrink-0">
+          <div class="flex-1 sm:flex-initial rounded-xl sm:rounded-2xl bg-white text-slate-900 px-3.5 sm:px-5 py-2 sm:py-3 min-w-[146px] sm:min-w-[170px] shadow-md flex flex-col justify-between">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
               Points Earned
             </span>
             <div class="flex items-baseline justify-between gap-2 mt-0.5">
               <span
                 id="hud-score"
-                class="text-3xl sm:text-4xl font-black text-sky-700 tabular-nums leading-none"
+                class="text-2xl sm:text-4xl font-black text-sky-700 tabular-nums leading-none"
               >
                 0
               </span>
               <span
                 id="banner-delta-badge"
-                class="delta-pop text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 tabular-nums"
+                class="delta-pop text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 tabular-nums"
               >
                 +0 pts
               </span>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-1 gap-2 justify-center">
-            <div class="rounded-2xl bg-white/12 border border-white/15 px-4 py-2 flex items-center justify-between gap-4">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Streak</span>
-              <span id="hud-streak" class="text-lg font-extrabold text-amber-300 tabular-nums">0</span>
+          <div class="grid grid-cols-2 sm:grid-cols-1 gap-1.5 sm:gap-2 justify-center flex-1 sm:flex-initial">
+            <div class="rounded-xl sm:rounded-2xl bg-white/12 border border-white/15 px-3 py-1.5 flex items-center justify-between gap-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-sky-200">Streak</span>
+              <span id="hud-streak" class="text-sm sm:text-base font-extrabold text-amber-300 tabular-nums">0</span>
             </div>
-            <div class="rounded-2xl bg-white/12 border border-white/15 px-4 py-2 flex items-center justify-between gap-4">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Words Done</span>
-              <span id="hud-mastered" class="text-sm font-extrabold text-emerald-300 tabular-nums">0/40</span>
+            <div class="rounded-xl sm:rounded-2xl bg-white/12 border border-white/15 px-3 py-1.5 flex items-center justify-between gap-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-sky-200">Done</span>
+              <span id="hud-mastered" class="text-xs sm:text-sm font-extrabold text-emerald-300 tabular-nums">0/40</span>
             </div>
           </div>
         </div>
@@ -278,53 +335,53 @@
     </section>
 
     <!-- SOLO PLAYING vs. BUDDY PAIRS SWITCHER & ENTRY FORMS -->
-    <section class="game-card rounded-2xl p-4 sm:p-5 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Format Switch:</span>
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Solo or Buddy Pair Mode">
+    <section class="game-card rounded-2xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Format:</span>
+          <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="Solo or Buddy Pair Mode">
             <button
               id="btn-format-solo"
               type="button"
-              class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition"
+              class="px-3 py-1 rounded-lg text-xs font-extrabold transition"
             >
-              🙋 Solo Playing
+              🙋 Solo (+1)
             </button>
             <button
               id="btn-format-pair"
               type="button"
-              class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition"
+              class="px-3 py-1 rounded-lg text-xs font-extrabold transition"
             >
-              🤝 Buddy Pairs
+              🤝 Buddy Pair (+2)
             </button>
           </div>
-          <span id="format-status-badge" class="text-xs font-semibold text-sky-900 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-full">
+          <span id="format-status-badge" class="hidden sm:inline-block text-[11px] font-semibold text-sky-900 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">
             Solo Mode Active (+1 pt / item)
           </span>
         </div>
 
-        <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
           <label for="select-active-competitor" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 shrink-0">
-            Switch Active:
+            Active:
           </label>
           <select
             id="select-active-competitor"
             aria-label="Select Active Competitor or Buddy Pair"
-            class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 max-w-[240px]"
+            class="flex-1 sm:flex-initial rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 max-w-[230px]"
           ></select>
 
           <button
             id="btn-reset-progress"
             type="button"
-            class="text-xs font-bold text-rose-700 hover:text-rose-900 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 transition shrink-0"
+            class="text-xs font-bold text-rose-700 hover:text-rose-900 px-2.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 transition shrink-0"
           >
-            Reset Session
+            Reset
           </button>
         </div>
       </div>
 
       <!-- Solo Player Entry Form -->
-      <form id="solo-entry-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+      <form id="solo-entry-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
         <div class="sm:col-span-5">
           <label for="input-solo-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
             Your Name (Solo Competitor)
@@ -333,7 +390,7 @@
             id="input-solo-name"
             type="text"
             placeholder="Type your name — updates big badge live"
-            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
           />
         </div>
         <div class="sm:col-span-4">
@@ -344,13 +401,13 @@
             id="input-solo-custom-id"
             type="text"
             placeholder="Auto: SOLO-<NAME>"
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
           />
         </div>
         <div class="sm:col-span-3">
           <button
             type="submit"
-            class="btn-primary-ie w-full px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold"
+            class="btn-primary-ie w-full px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold"
           >
             Set Solo Player
           </button>
@@ -358,7 +415,7 @@
       </form>
 
       <!-- Buddy Pair Entry Form -->
-      <form id="pair-entry-form" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+      <form id="pair-entry-form" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
         <div class="sm:col-span-3">
           <label for="input-pair-code" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
             Shared Pair ID
@@ -367,7 +424,7 @@
             id="input-pair-code"
             type="text"
             placeholder="e.g., PAIR-01"
-            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-bold uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
           />
         </div>
         <div class="sm:col-span-4">
@@ -378,7 +435,7 @@
             id="input-pair-label"
             type="text"
             placeholder="e.g., Leo & Ana"
-            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
           />
         </div>
         <div class="sm:col-span-3">
@@ -389,13 +446,13 @@
             id="input-buddy-player-name"
             type="text"
             placeholder="e.g., Leo or Ana"
-            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
           />
         </div>
         <div class="sm:col-span-2">
           <button
             type="submit"
-            class="btn-primary-ie w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold"
+            class="btn-primary-ie w-full px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold"
           >
             Link Pair
           </button>
@@ -452,20 +509,20 @@
       </div>
     </section>
 
-    <!-- MODE 1: BUDDY SPELLING & MEANING (RECALL-ONLY, NO HINTS) -->
-    <section id="panel-spelling" class="game-card rounded-3xl p-5 sm:p-7 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+    <!-- MODE 1: BUDDY SPELLING & MEANING (PREPARATION HINTS + RECALL TEST TOGGLE) -->
+    <section id="panel-spelling" class="game-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Buddy Spelling &amp; Meaning Challenge</h2>
+          <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Buddy Spelling &amp; Meaning</h2>
           <p class="text-xs sm:text-sm text-slate-600">
-            Listen to the pronunciation, spell the English word from memory, and identify its meaning.
+            Listen to the word, use progressive hints in prep mode, spell it, and pick its meaning.
           </p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <label for="spelling-level-filter" class="text-xs font-semibold text-slate-600">Level:</label>
           <select
             id="spelling-level-filter"
-            class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            class="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
           >
             <option value="ALL">All Levels (1–4 • 40 Words)</option>
             <option value="1">Level 1: Foundations</option>
@@ -476,44 +533,60 @@
         </div>
       </div>
 
-      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 text-white p-5 sm:p-7 space-y-5">
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 text-white p-4 sm:p-6 space-y-4">
         <div class="flex items-center justify-between gap-2 text-xs text-sky-200 flex-wrap">
           <span id="sp-word-badge" class="font-bold uppercase tracking-wider bg-white/10 px-3 py-1 rounded-full">
             Word #1 • Level 1
           </span>
-          <span id="sp-progress-label" class="font-medium text-slate-300">
-            Recall Mode (No Hints)
+          <span id="sp-progress-label" class="font-medium text-amber-200">
+            Preparation Hints Available
           </span>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <p class="text-xs uppercase tracking-widest text-amber-300 font-bold mb-1">Listen &amp; Spell</p>
-            <div id="sp-masked-display" class="text-2xl sm:text-4xl font-extrabold tracking-[0.22em] text-white">
+            <p class="text-[11px] uppercase tracking-widest text-amber-300 font-bold mb-0.5">Listen &amp; Spell</p>
+            <div id="sp-masked-display" class="text-xl sm:text-3xl font-extrabold tracking-[0.2em] text-white break-all">
               _ _ _ _ _
             </div>
           </div>
 
-          <div class="flex items-center gap-2.5 flex-wrap">
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
             <button
               id="sp-btn-pronounce"
               type="button"
-              class="btn-gold-ie px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2"
+              class="btn-gold-ie px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5"
             >
               <span>🔈</span>
-              <span>Pronounce Word</span>
+              <span>Pronounce</span>
+            </button>
+            <button
+              id="sp-btn-hint"
+              type="button"
+              class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-300/20 hover:bg-amber-300/30 text-amber-200 border border-amber-300/40 transition flex items-center gap-1"
+            >
+              <span>💡</span>
+              <span id="sp-hint-btn-label">Hint (0/3)</span>
             </button>
             <button
               id="sp-btn-next"
               type="button"
-              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition"
+              class="px-3 sm:px-4 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition"
             >
-              Next Word →
+              Next →
             </button>
           </div>
         </div>
 
-        <form id="sp-form" class="flex flex-col sm:flex-row gap-3 pt-1">
+        <!-- Progressive Hints Drawer for Mode 1 -->
+        <div id="sp-hints-panel" class="hidden rounded-xl bg-amber-400/15 border border-amber-300/40 p-3 space-y-1.5 text-xs">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+            💡 Progressive Preparation Hints
+          </div>
+          <div id="sp-hints-list" class="space-y-1 text-amber-50 font-medium"></div>
+        </div>
+
+        <form id="sp-form" class="flex flex-col sm:flex-row gap-2.5 pt-0.5">
           <label for="sp-input" class="sr-only">Type spelling</label>
           <input
             id="sp-input"
@@ -523,82 +596,93 @@
             autocapitalize="none"
             spellcheck="false"
             placeholder="Type the English word spelling..."
-            class="flex-1 rounded-2xl bg-white text-slate-900 placeholder-slate-400 px-4 py-3 text-sm sm:text-base font-bold focus:outline-none focus:ring-4 focus:ring-amber-300/70"
+            class="flex-1 rounded-2xl bg-white text-slate-900 placeholder-slate-400 px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-4 focus:ring-amber-300/70"
           />
           <button
             type="submit"
-            class="btn-primary-ie px-6 py-3 rounded-2xl text-sm font-extrabold border border-sky-400/30"
+            class="btn-primary-ie px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold border border-sky-400/30"
           >
             Check Spelling
           </button>
         </form>
 
-        <div id="sp-meaning-box" class="hidden rounded-2xl bg-white/10 border border-white/15 p-4 space-y-3">
+        <div id="sp-meaning-box" class="hidden rounded-2xl bg-white/10 border border-white/15 p-3.5 space-y-2.5">
           <div class="text-xs sm:text-sm font-semibold text-amber-200">
-            Meaning Recall Check: Which meaning matches <span id="sp-meaning-word" class="underline font-extrabold text-white"></span>?
+            Meaning Check: Which meaning matches <span id="sp-meaning-word" class="underline font-extrabold text-white"></span>?
           </div>
-          <div id="sp-meaning-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <div id="sp-meaning-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
         </div>
       </div>
 
-      <div id="sp-feedback" class="hidden rounded-2xl p-4 text-sm font-semibold border"></div>
+      <div id="sp-feedback" class="hidden rounded-2xl p-3.5 text-xs sm:text-sm font-semibold border"></div>
     </section>
 
     <!-- MODE 2: 20-SENTENCE BUILDER -->
-    <section id="panel-spontaneity" class="hidden game-card rounded-3xl p-5 sm:p-7 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+    <section id="panel-spontaneity" class="hidden game-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">20-Sentence Builder</h2>
+          <h2 class="text-base sm:text-xl font-extrabold text-slate-900">20-Sentence Builder</h2>
           <p class="text-xs sm:text-sm text-slate-600">
             Write spontaneous English sentences using at least <strong>20 distinct words</strong> from Module 1.
           </p>
         </div>
 
-        <div class="w-full md:w-72 bg-slate-50 border border-slate-200 rounded-2xl p-3">
-          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+        <div class="w-full md:w-72 bg-slate-50 border border-slate-200 rounded-2xl p-2.5">
+          <div class="flex items-center justify-between text-xs font-bold mb-1">
             <span class="text-slate-700">20-Word Challenge Goal</span>
             <span id="sb-goal-text" class="text-sky-700 tabular-nums">0 / 20 words</span>
           </div>
-          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
             <div id="sb-goal-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 space-y-4">
-          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-5 flex items-center justify-between gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 flex items-center justify-between gap-3">
             <div>
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-800">Target Vocabulary Prompt</span>
-              <div id="sb-target-word" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">—</div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-800">Target Vocabulary Prompt</span>
+              <div id="sb-target-word" class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">—</div>
               <div id="sb-target-meta" class="text-xs text-slate-600 font-medium mt-0.5">Click "New Prompt Word" to begin</div>
             </div>
-            <button
-              id="sb-btn-new-word"
-              type="button"
-              class="btn-primary-ie px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0"
-            >
-              New Prompt Word
-            </button>
+            <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+              <button
+                id="sb-btn-hint"
+                type="button"
+                class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition"
+              >
+                💡 Meaning Hint
+              </button>
+              <button
+                id="sb-btn-new-word"
+                type="button"
+                class="btn-primary-ie px-3.5 py-2 rounded-xl text-xs font-bold"
+              >
+                New Word
+              </button>
+            </div>
           </div>
 
-          <form id="sb-form" class="space-y-3">
-            <label for="sb-textarea" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+          <div id="sb-hint-box" class="hidden rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-2 text-xs font-semibold text-amber-950"></div>
+
+          <form id="sb-form" class="space-y-2.5">
+            <label for="sb-textarea" class="block text-[11px] font-bold uppercase tracking-wider text-slate-700">
               Your Spontaneous English Sentence
             </label>
             <textarea
               id="sb-textarea"
               rows="3"
               placeholder="Write a clear, natural sentence using the target word..."
-              class="w-full rounded-2xl border border-slate-300 bg-white p-3.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              class="w-full rounded-2xl border border-slate-300 bg-white p-3 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
             ></textarea>
-            <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <span id="sb-live-check" class="text-xs font-semibold text-slate-500">
                 Include the target word to save your sentence.
               </span>
               <button
                 type="submit"
-                class="btn-gold-ie px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold"
+                class="btn-gold-ie px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold"
               >
                 Save Sentence (+Points)
               </button>
@@ -613,7 +697,7 @@
               0 saved
             </span>
           </div>
-          <div id="sb-log-list" class="flex-1 max-h-80 overflow-y-auto space-y-2.5 pr-1">
+          <div id="sb-log-list" class="flex-1 max-h-72 overflow-y-auto space-y-2 pr-1">
             <div class="rounded-2xl border border-dashed border-slate-300 p-4 text-xs text-slate-500 text-center">
               No sentences saved yet. Build at least 20 sentences with distinct Module 1 words!
             </div>
@@ -623,10 +707,10 @@
     </section>
 
     <!-- MODE 3: LIGHTNING ROUND (60s) -->
-    <section id="panel-lightning" class="hidden game-card rounded-3xl p-5 sm:p-7 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+    <section id="panel-lightning" class="hidden game-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Lightning Round (60s Sprint)</h2>
+          <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Lightning Round (60s Sprint)</h2>
           <p class="text-xs sm:text-sm text-slate-600">
             Spell as many Module 1 words as possible before the 60-second timer ends. Every 3-word streak adds a bonus!
           </p>
@@ -634,45 +718,56 @@
         <button
           id="lr-btn-start"
           type="button"
-          class="btn-gold-ie px-5 py-2.5 rounded-xl text-sm font-extrabold"
+          class="btn-gold-ie px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shrink-0"
         >
           ⚡ Start 60s Round
         </button>
       </div>
 
-      <div class="grid grid-cols-3 gap-3 sm:gap-4">
-        <div class="rounded-2xl bg-slate-900 text-white p-4 text-center">
-          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Time Left</div>
-          <div id="lr-timer" class="text-2xl sm:text-4xl font-extrabold text-amber-400 tabular-nums mt-1">60s</div>
+      <div class="grid grid-cols-3 gap-2 sm:gap-4">
+        <div class="rounded-2xl bg-slate-900 text-white p-3 sm:p-4 text-center">
+          <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400 font-bold">Time Left</div>
+          <div id="lr-timer" class="text-xl sm:text-4xl font-extrabold text-amber-400 tabular-nums mt-0.5">60s</div>
         </div>
-        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 text-center">
-          <div class="text-[11px] uppercase tracking-wider text-sky-800 font-bold">Round Score</div>
-          <div id="lr-score" class="text-2xl sm:text-4xl font-extrabold text-sky-900 tabular-nums mt-1">0</div>
+        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3 sm:p-4 text-center">
+          <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-sky-800 font-bold">Round Score</div>
+          <div id="lr-score" class="text-xl sm:text-4xl font-extrabold text-sky-900 tabular-nums mt-0.5">0</div>
         </div>
-        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center">
-          <div class="text-[11px] uppercase tracking-wider text-emerald-800 font-bold">Words Spelled</div>
-          <div id="lr-count" class="text-2xl sm:text-4xl font-extrabold text-emerald-900 tabular-nums mt-1">0</div>
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 sm:p-4 text-center">
+          <div class="text-[10px] sm:text-[11px] uppercase tracking-wider text-emerald-800 font-bold">Words Spelled</div>
+          <div id="lr-count" class="text-xl sm:text-4xl font-extrabold text-emerald-900 tabular-nums mt-0.5">0</div>
         </div>
       </div>
 
-      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 space-y-4">
-        <div class="flex items-center justify-between gap-3 flex-wrap">
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Current Word Pattern</span>
-            <div id="lr-pattern" class="text-2xl sm:text-3xl font-extrabold tracking-[0.2em] text-slate-900 mt-1">
+            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Current Word Pattern</span>
+            <div id="lr-pattern" class="text-xl sm:text-3xl font-extrabold tracking-[0.2em] text-slate-900 mt-0.5">
               READY
             </div>
           </div>
-          <button
-            id="lr-btn-audio"
-            type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 transition"
-          >
-            🔈 Hear Word
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button
+              id="lr-btn-hint"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 transition"
+            >
+              💡 Hint
+            </button>
+            <button
+              id="lr-btn-audio"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 transition"
+            >
+              🔈 Hear Word
+            </button>
+          </div>
         </div>
 
-        <form id="lr-form" class="flex flex-col sm:flex-row gap-3">
+        <div id="lr-hint-banner" class="hidden rounded-xl bg-amber-50 border border-amber-300 px-3 py-2 text-xs font-semibold text-amber-950"></div>
+
+        <form id="lr-form" class="flex flex-col sm:flex-row gap-2.5">
           <label for="lr-input" class="sr-only">Lightning Round spelling input</label>
           <input
             id="lr-input"
@@ -683,32 +778,34 @@
             autocapitalize="none"
             spellcheck="false"
             placeholder="Click 'Start 60s Round' to type fast..."
-            class="flex-1 rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm sm:text-base font-bold text-slate-900 disabled:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            class="flex-1 rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-900 disabled:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
           />
-          <button
-            id="lr-btn-submit"
-            type="submit"
-            disabled
-            class="btn-primary-ie px-6 py-3 rounded-2xl text-sm font-extrabold disabled:opacity-40"
-          >
-            Submit
-          </button>
-          <button
-            id="lr-btn-skip"
-            type="button"
-            disabled
-            class="px-4 py-3 rounded-2xl text-sm font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 disabled:opacity-40 transition"
-          >
-            Skip
-          </button>
+          <div class="flex items-center gap-2">
+            <button
+              id="lr-btn-submit"
+              type="submit"
+              disabled
+              class="btn-primary-ie flex-1 sm:flex-initial px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold disabled:opacity-40"
+            >
+              Submit
+            </button>
+            <button
+              id="lr-btn-skip"
+              type="button"
+              disabled
+              class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 disabled:opacity-40 transition"
+            >
+              Skip
+            </button>
+          </div>
         </form>
 
         <div id="lr-status-msg" class="text-xs sm:text-sm font-semibold text-slate-600 min-h-[1.25rem]"></div>
       </div>
 
-      <div id="lr-summary-card" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-5 space-y-2">
-        <h3 class="text-base font-extrabold text-amber-950">⚡ Lightning Round Complete!</h3>
-        <p id="lr-summary-text" class="text-sm text-amber-900 font-medium"></p>
+      <div id="lr-summary-card" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-4 sm:p-5 space-y-2">
+        <h3 class="text-sm sm:text-base font-extrabold text-amber-950">⚡ Lightning Round Complete!</h3>
+        <p id="lr-summary-text" class="text-xs sm:text-sm text-amber-900 font-medium"></p>
         <div id="lr-word-chips" class="flex flex-wrap gap-1.5 pt-1"></div>
       </div>
     </section>
@@ -941,8 +1038,8 @@ function jsonResponse(obj) {
   </div>
 
   <!-- Footer Attribution -->
-  <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 mt-auto">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
+  <footer class="bg-white border-t border-slate-200 py-3 px-3 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-xs text-slate-600">
       <div>
         <strong class="text-slate-900">Imagine English</strong> • Speak English — Level A1 — Teenagers (12–17)
       </div>
@@ -956,7 +1053,7 @@ function jsonResponse(obj) {
     (function () {
       'use strict';
 
-      // All 40 Module 1 vocabulary words across Levels 1-4 (recall-only data; no hints)
+      // All 40 Module 1 vocabulary words across Levels 1-4
       const VOCABULARY_LIST = [
         { id: 1, word: 'hello', level: 1, meaning: 'A friendly greeting when meeting someone' },
         { id: 2, word: 'friend', level: 1, meaning: 'Someone you like and spend time with' },
@@ -1000,7 +1097,19 @@ function jsonResponse(obj) {
         { id: 40, word: 'future', level: 4, meaning: 'The time that has not happened yet' }
       ];
 
-      const STORAGE_KEY = 'imagine_english_buddies_zoom_v5';
+      const STORAGE_KEY = 'imagine_english_buddies_prep_v6';
+
+      function estimateSyllables(word) {
+        const clean = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
+        if (!clean) return 1;
+        if (clean.length <= 3) return 1;
+        const groups = clean.match(/[aeiouy]{1,2}/g);
+        let count = groups ? groups.length : 1;
+        if (clean.endsWith('e') && !clean.endsWith('le') && count > 1) {
+          count -= 1;
+        }
+        return Math.max(1, count);
+      }
 
       function normalizeCompetitorKey(raw) {
         return String(raw || '')
@@ -1014,6 +1123,7 @@ function jsonResponse(obj) {
         return {
           activeMode: 'spelling',
           competitionFormat: 'SOLO',
+          hintsEnabled: true,
           webhookUrl: '',
           topHighlightCount: 2,
           soundEnabled: true,
@@ -1048,6 +1158,7 @@ function jsonResponse(obj) {
             ...def,
             ...parsed,
             competitionFormat: parsed.competitionFormat === 'PAIR' ? 'PAIR' : 'SOLO',
+            hintsEnabled: typeof parsed.hintsEnabled === 'boolean' ? parsed.hintsEnabled : true,
             webhookUrl: typeof parsed.webhookUrl === 'string' ? parsed.webhookUrl : '',
             topHighlightCount: parsed.topHighlightCount === 3 ? 3 : 2,
             lastDeltaPoints: typeof parsed.lastDeltaPoints === 'number' ? parsed.lastDeltaPoints : 0,
@@ -1088,7 +1199,7 @@ function jsonResponse(obj) {
         clearTimeout(toastTimeoutId);
         toastTimeoutId = setTimeout(() => {
           toast.classList.add('hidden');
-        }, 3200);
+        }, 3000);
       }
 
       // Google Apps Script Web App sync helper including modeType and cumulativeScore
@@ -1123,25 +1234,28 @@ function jsonResponse(obj) {
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body
-          }).catch(() => {
-            // Keep local scoring resilient during Zoom network blips
-          });
-        } catch (_err) {
-          // Ignore fetch errors in restricted contexts
-        }
+          }).catch(() => {});
+        } catch (_err) {}
       }
 
       function setupHostSyncDrawer() {
         const drawer = document.getElementById('host-sync-panel');
         const toggleBtn = document.getElementById('btn-toggle-host-drawer');
+        const mobileToggleBtn = document.getElementById('btn-toggle-host-drawer-mobile');
         const urlInput = document.getElementById('input-webhook-url');
         urlInput.value = state.webhookUrl || '';
 
-        toggleBtn.addEventListener('click', () => {
+        function toggleDrawer() {
           const isHidden = drawer.classList.contains('hidden');
           drawer.classList.toggle('hidden', !isHidden);
           toggleBtn.setAttribute('aria-expanded', String(isHidden));
-        });
+          if (isHidden) {
+            drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+
+        toggleBtn.addEventListener('click', toggleDrawer);
+        mobileToggleBtn.addEventListener('click', toggleDrawer);
 
         document.getElementById('btn-save-webhook').addEventListener('click', () => {
           const val = urlInput.value.trim();
@@ -1226,9 +1340,7 @@ function jsonResponse(obj) {
             osc.start(now);
             osc.stop(now + 0.23);
           }
-        } catch (_err) {
-          // Ignore audio context blocks
-        }
+        } catch (_err) {}
       }
 
       function speakWord(word) {
@@ -1289,7 +1401,7 @@ function jsonResponse(obj) {
         }
       }
 
-      // Updates the prominent competitor display badge live as typing occurs or active player/pair changes
+      // Prominent Competitor Display Badge live update
       function renderProminentIdentityBanner() {
         const active = getActiveCompetitor();
         const isPair = state.competitionFormat === 'PAIR';
@@ -1306,7 +1418,7 @@ function jsonResponse(obj) {
 
         if (!isPair) {
           typePill.textContent = 'SOLO PLAYER';
-          typePill.className = 'text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-300 text-slate-950';
+          typePill.className = 'text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950';
 
           if (soloDraft) {
             const draftId = normalizeCompetitorKey(document.getElementById('input-solo-custom-id').value) || `SOLO-${normalizeCompetitorKey(soloDraft)}`;
@@ -1324,7 +1436,7 @@ function jsonResponse(obj) {
           }
         } else {
           typePill.textContent = 'BUDDY PAIR';
-          typePill.className = 'text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-300 text-slate-950';
+          typePill.className = 'text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-950';
 
           const displayPairName = pairDraftLabel || (active && active.format === 'PAIR' ? active.label : 'Buddy Pair');
           const displayBuddy = pairDraftBuddy || (active && active.format === 'PAIR' ? active.playerName : '');
@@ -1353,23 +1465,64 @@ function jsonResponse(obj) {
         const pairForm = document.getElementById('pair-entry-form');
 
         if (!isPair) {
-          soloBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-sky-900 shadow-2xs';
-          pairBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+          soloBtn.className = 'px-3 py-1 rounded-lg text-xs font-extrabold transition bg-white text-sky-900 shadow-2xs';
+          pairBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
           badge.textContent = 'Solo Mode Active (+1 pt / item)';
           soloForm.classList.remove('hidden');
           pairForm.classList.add('hidden');
         } else {
-          pairBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-sky-900 shadow-2xs';
-          soloBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+          pairBtn.className = 'px-3 py-1 rounded-lg text-xs font-extrabold transition bg-white text-sky-900 shadow-2xs';
+          soloBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
           badge.textContent = 'Buddy Pairs Active (+2 pts / item • Shared Pair ID)';
           pairForm.classList.remove('hidden');
           soloForm.classList.add('hidden');
         }
       }
 
+      function renderHintsToggleState() {
+        const on = Boolean(state.hintsEnabled);
+        const desktopLabel = document.getElementById('label-hints-mode');
+        const desktopBtn = document.getElementById('btn-toggle-hints');
+        const mobileBtn = document.getElementById('btn-toggle-hints-mobile');
+        const spHintBtn = document.getElementById('sp-btn-hint');
+        const sbHintBtn = document.getElementById('sb-btn-hint');
+        const lrHintBtn = document.getElementById('lr-btn-hint');
+        const spProgLabel = document.getElementById('sp-progress-label');
+
+        if (desktopLabel) desktopLabel.textContent = on ? 'Hints: On' : 'Hints: Off (Recall)';
+        if (desktopBtn) {
+          desktopBtn.className = on
+            ? 'hidden lg:inline-flex px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition items-center gap-1'
+            : 'hidden lg:inline-flex px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200 transition items-center gap-1';
+        }
+        if (mobileBtn) {
+          mobileBtn.className = on
+            ? 'px-2 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-50 text-amber-950 border border-amber-300 transition'
+            : 'px-2 py-1.5 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-500 border border-slate-200 transition';
+        }
+
+        [spHintBtn, sbHintBtn, lrHintBtn].forEach((b) => {
+          if (b) b.classList.toggle('hidden', !on);
+        });
+
+        if (!on) {
+          const spPanel = document.getElementById('sp-hints-panel');
+          const sbBox = document.getElementById('sb-hint-box');
+          const lrBanner = document.getElementById('lr-hint-banner');
+          if (spPanel) spPanel.classList.add('hidden');
+          if (sbBox) sbBox.classList.add('hidden');
+          if (lrBanner) lrBanner.classList.add('hidden');
+        }
+
+        if (spProgLabel) {
+          spProgLabel.textContent = on ? 'Preparation Hints Available' : 'Recall-Only Test (Hints Off)';
+        }
+      }
+
       function renderHUD() {
         renderFormatUI();
         renderProminentIdentityBanner();
+        renderHintsToggleState();
 
         const selectEl = document.getElementById('select-active-competitor');
         selectEl.innerHTML = state.competitors
@@ -1384,11 +1537,24 @@ function jsonResponse(obj) {
         document.getElementById('hud-streak').textContent = String(state.streak);
         document.getElementById('hud-mastered').textContent = `${state.masteredIds.length}/${VOCABULARY_LIST.length}`;
 
-        const soundBtn = document.getElementById('btn-toggle-sound');
-        soundBtn.textContent = state.soundEnabled ? '🔊 Sound: On' : '🔇 Sound: Off';
+        const soundText = state.soundEnabled ? '🔊 Sound: On' : '🔇 Sound: Off';
+        document.getElementById('btn-toggle-sound').textContent = soundText;
+        document.getElementById('btn-toggle-sound-mobile').textContent = state.soundEnabled ? '🔊' : '🔇';
       }
 
       function setupCompetitionFormatControls() {
+        function handleHintsToggle() {
+          state.hintsEnabled = !state.hintsEnabled;
+          saveState();
+          renderHintsToggleState();
+          showToast(state.hintsEnabled ? 'Preparation hints enabled.' : 'Recall-only mode (hints hidden).');
+        }
+
+        const hintsDesktop = document.getElementById('btn-toggle-hints');
+        const hintsMobile = document.getElementById('btn-toggle-hints-mobile');
+        if (hintsDesktop) hintsDesktop.addEventListener('click', handleHintsToggle);
+        if (hintsMobile) hintsMobile.addEventListener('click', handleHintsToggle);
+
         document.getElementById('btn-format-solo').addEventListener('click', () => {
           state.competitionFormat = 'SOLO';
           const current = getActiveCompetitor();
@@ -1570,15 +1736,56 @@ function jsonResponse(obj) {
         });
       }
 
-      // Mode 1: Buddy Spelling & Meaning
+      // Mode 1: Buddy Spelling & Meaning (with 3-step progressive hints)
       let spPool = [...VOCABULARY_LIST];
       let spCurrent = null;
       let spSpellingPassed = false;
+      let spHintStep = 0; // 0: none, 1: first letter + syllables, 2: meaning clue, 3: reveal one letter
+      let spRevealedIndices = [];
 
       function getFilteredSpellingPool() {
         const lvl = document.getElementById('spelling-level-filter').value;
         if (lvl === 'ALL') return [...VOCABULARY_LIST];
         return VOCABULARY_LIST.filter((w) => String(w.level) === lvl);
+      }
+
+      function buildWordPattern(word, revealedIdxList) {
+        return word
+          .split('')
+          .map((ch, i) => (revealedIdxList.includes(i) ? ch.toUpperCase() : '_'))
+          .join(' ');
+      }
+
+      function renderSpellingHints() {
+        const btnLabel = document.getElementById('sp-hint-btn-label');
+        const panel = document.getElementById('sp-hints-panel');
+        const listEl = document.getElementById('sp-hints-list');
+        if (btnLabel) btnLabel.textContent = `Hint (${spHintStep}/3)`;
+
+        if (!spCurrent || !state.hintsEnabled || spHintStep === 0) {
+          if (panel) panel.classList.add('hidden');
+          return;
+        }
+
+        const syls = estimateSyllables(spCurrent.word);
+        const lines = [];
+        if (spHintStep >= 1) {
+          lines.push(`1. Starts with "${spCurrent.word.charAt(0).toUpperCase()}" • ${spCurrent.word.length} letters • ~${syls} syllable${syls > 1 ? 's' : ''}`);
+        }
+        if (spHintStep >= 2) {
+          lines.push(`2. Meaning clue: ${spCurrent.meaning}`);
+        }
+        if (spHintStep >= 3) {
+          const revealedChars = spRevealedIndices
+            .map((idx) => `${spCurrent.word.charAt(idx).toUpperCase()} (#${idx + 1})`)
+            .join(', ');
+          lines.push(`3. Letter revealed: ${revealedChars}`);
+        }
+
+        if (listEl) {
+          listEl.innerHTML = lines.map((line) => `<div>${escapeHtml(line)}</div>`).join('');
+        }
+        if (panel) panel.classList.remove('hidden');
       }
 
       function pickNextSpellingWord() {
@@ -1589,17 +1796,19 @@ function jsonResponse(obj) {
           : spPool;
         spCurrent = candidates[Math.floor(Math.random() * candidates.length)];
         spSpellingPassed = false;
+        spHintStep = 0;
+        spRevealedIndices = [];
         renderSpellingCard();
       }
 
       function renderSpellingCard() {
         if (!spCurrent) return;
-        const masked = spCurrent.word.split('').map(() => '_').join(' ');
         document.getElementById('sp-word-badge').textContent = `Word #${spCurrent.id} • Level ${spCurrent.level}`;
-        document.getElementById('sp-masked-display').textContent = masked;
+        document.getElementById('sp-masked-display').textContent = buildWordPattern(spCurrent.word, spRevealedIndices);
         document.getElementById('sp-input').value = '';
         document.getElementById('sp-meaning-box').classList.add('hidden');
         document.getElementById('sp-feedback').classList.add('hidden');
+        renderSpellingHints();
         document.getElementById('sp-input').focus();
       }
 
@@ -1623,7 +1832,7 @@ function jsonResponse(obj) {
         options.forEach((opt) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'text-left rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-white transition';
+          btn.className = 'text-left rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 px-3 py-2 text-xs sm:text-sm font-medium text-white transition';
           btn.textContent = opt.meaning;
           btn.addEventListener('click', () => {
             const fb = document.getElementById('sp-feedback');
@@ -1635,13 +1844,13 @@ function jsonResponse(obj) {
                 status: 'MeaningVerified'
               });
               playTone('bonus');
-              fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-emerald-50 text-emerald-950 border border-emerald-200';
+              fb.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-950 border border-emerald-200';
               fb.innerHTML = `🌟 Meaning verified! <strong>${escapeHtml(item.word)}</strong>: ${escapeHtml(item.meaning)} (+${bonus} bonus pts)`;
               fb.classList.remove('hidden');
               box.classList.add('hidden');
             } else {
               playTone('wrong');
-              fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-amber-50 text-amber-950 border border-amber-200';
+              fb.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-semibold bg-amber-50 text-amber-950 border border-amber-200';
               fb.innerHTML = `Not quite that meaning for <strong>${escapeHtml(item.word)}</strong>. Try another option above!`;
               fb.classList.remove('hidden');
             }
@@ -1661,6 +1870,27 @@ function jsonResponse(obj) {
           if (spCurrent) speakWord(spCurrent.word);
         });
 
+        document.getElementById('sp-btn-hint').addEventListener('click', () => {
+          if (!spCurrent || !state.hintsEnabled) return;
+          if (spHintStep < 3) {
+            spHintStep += 1;
+            if (spHintStep === 3) {
+              const unrevealed = spCurrent.word
+                .split('')
+                .map((_, idx) => idx)
+                .filter((idx) => !spRevealedIndices.includes(idx));
+              if (unrevealed.length) {
+                const chosen = unrevealed[Math.floor(Math.random() * unrevealed.length)];
+                spRevealedIndices.push(chosen);
+              }
+            }
+            document.getElementById('sp-masked-display').textContent = buildWordPattern(spCurrent.word, spRevealedIndices);
+            renderSpellingHints();
+          } else {
+            showToast('All 3 progressive hints shown for this word.');
+          }
+        });
+
         document.getElementById('sp-btn-next').addEventListener('click', () => {
           pickNextSpellingWord();
         });
@@ -1673,7 +1903,7 @@ function jsonResponse(obj) {
           const fb = document.getElementById('sp-feedback');
 
           if (!attempt) {
-            fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-slate-100 text-slate-800 border border-slate-200';
+            fb.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-semibold bg-slate-100 text-slate-800 border border-slate-200';
             fb.textContent = 'Type a spelling attempt first.';
             fb.classList.remove('hidden');
             return;
@@ -1691,7 +1921,7 @@ function jsonResponse(obj) {
             playTone(state.streak % 3 === 0 ? 'bonus' : 'correct');
 
             document.getElementById('sp-masked-display').textContent = spCurrent.word.toUpperCase().split('').join(' ');
-            fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-emerald-50 text-emerald-950 border border-emerald-200';
+            fb.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-950 border border-emerald-200';
             fb.innerHTML = `✅ Great job! <strong>${escapeHtml(spCurrent.word)}</strong> is spelled correctly! (+${earned} pts • Streak: ${state.streak})`;
             fb.classList.remove('hidden');
 
@@ -1721,7 +1951,7 @@ function jsonResponse(obj) {
               status: 'RetrySpelling'
             });
 
-            fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-rose-50 text-rose-950 border border-rose-200';
+            fb.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-semibold bg-rose-50 text-rose-950 border border-rose-200';
             fb.innerHTML = '❌ Not quite — check the letters and try again! (Streak reset to 0)';
             fb.classList.remove('hidden');
           }
@@ -1741,6 +1971,8 @@ function jsonResponse(obj) {
 
         document.getElementById('sb-target-word').textContent = sbCurrentWord.word.toUpperCase();
         document.getElementById('sb-target-meta').textContent = `Level ${sbCurrentWord.level} • Module 1 Word #${sbCurrentWord.id}`;
+        const hintBox = document.getElementById('sb-hint-box');
+        if (hintBox) hintBox.classList.add('hidden');
         updateSpontaneityChecker();
       }
 
@@ -1812,6 +2044,14 @@ function jsonResponse(obj) {
       }
 
       function setupSpontaneityMode() {
+        document.getElementById('sb-btn-hint').addEventListener('click', () => {
+          if (!sbCurrentWord || !state.hintsEnabled) return;
+          const hintBox = document.getElementById('sb-hint-box');
+          if (!hintBox) return;
+          hintBox.textContent = `💡 Meaning Hint (${sbCurrentWord.word}): ${sbCurrentWord.meaning}`;
+          hintBox.classList.remove('hidden');
+        });
+
         document.getElementById('sb-btn-new-word').addEventListener('click', () => {
           pickSpontaneityWord();
         });
@@ -1876,12 +2116,16 @@ function jsonResponse(obj) {
       let lrCorrectCount = 0;
       let lrStreak = 0;
       let lrUsedWords = [];
+      let lrHintStage = 0;
 
       function pickLightningWord() {
         const candidates = lrCurrentWord
           ? VOCABULARY_LIST.filter((w) => w.id !== lrCurrentWord.id)
           : VOCABULARY_LIST;
         lrCurrentWord = candidates[Math.floor(Math.random() * candidates.length)];
+        lrHintStage = 0;
+        const banner = document.getElementById('lr-hint-banner');
+        if (banner) banner.classList.add('hidden');
         document.getElementById('lr-pattern').textContent = lrCurrentWord.word
           .split('')
           .map(() => '_')
@@ -1974,6 +2218,19 @@ function jsonResponse(obj) {
 
       function setupLightningMode() {
         document.getElementById('lr-btn-start').addEventListener('click', startLightningRound);
+
+        document.getElementById('lr-btn-hint').addEventListener('click', () => {
+          if (!lrCurrentWord || !state.hintsEnabled) return;
+          const banner = document.getElementById('lr-hint-banner');
+          if (!banner) return;
+          lrHintStage = lrHintStage === 0 ? 1 : 2;
+          if (lrHintStage === 1) {
+            banner.textContent = `💡 Starts with "${lrCurrentWord.word.charAt(0).toUpperCase()}" (${lrCurrentWord.word.length} letters)`;
+          } else {
+            banner.textContent = `💡 Starts with "${lrCurrentWord.word.charAt(0).toUpperCase()}" • Clue: ${lrCurrentWord.meaning}`;
+          }
+          banner.classList.remove('hidden');
+        });
 
         document.getElementById('lr-btn-audio').addEventListener('click', () => {
           if (lrCurrentWord) speakWord(lrCurrentWord.word);
@@ -2141,10 +2398,12 @@ function jsonResponse(obj) {
 
       function setupLeaderboard() {
         const modal = document.getElementById('leaderboard-modal');
-        document.getElementById('btn-open-leaderboard').addEventListener('click', () => {
+        function openStandings() {
           renderLeaderboard();
           modal.classList.remove('hidden');
-        });
+        }
+        document.getElementById('btn-open-leaderboard').addEventListener('click', openStandings);
+        document.getElementById('btn-open-leaderboard-mobile').addEventListener('click', openStandings);
 
         document.getElementById('btn-close-leaderboard').addEventListener('click', () => {
           modal.classList.add('hidden');
@@ -2279,21 +2538,25 @@ function jsonResponse(obj) {
         renderHUD();
       });
 
-      document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+      function handleSoundToggle() {
         state.soundEnabled = !state.soundEnabled;
         saveState();
         renderHUD();
         if (state.soundEnabled) playTone('correct');
-      });
+      }
+      document.getElementById('btn-toggle-sound').addEventListener('click', handleSoundToggle);
+      document.getElementById('btn-toggle-sound-mobile').addEventListener('click', handleSoundToggle);
 
       function performSessionReset() {
         const preservedWebhook = state.webhookUrl;
         const preservedFormat = state.competitionFormat;
         const preservedTop = state.topHighlightCount;
+        const preservedHints = state.hintsEnabled;
         const fresh = createDefaultState();
 
         state.activeMode = fresh.activeMode;
         state.competitionFormat = preservedFormat;
+        state.hintsEnabled = preservedHints;
         state.webhookUrl = preservedWebhook;
         state.topHighlightCount = preservedTop;
         state.soundEnabled = fresh.soundEnabled;
@@ -2320,7 +2583,8 @@ function jsonResponse(obj) {
         updateLightningHUD();
 
         renderHUD();
-        renderSpellingCard();
+        pickNextSpellingWord();
+        pickSpontaneityWord();
         renderSpontaneityLog();
         renderLeaderboard();
         setActiveMode('spelling');
