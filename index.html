@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imagine English — English Buddies Vocabulary &amp; Spelling Challenge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Theme & visual tokens for Imagine English Zoom competitions */
+    :root {
+      --ie-navy: #0f294a;
+      --ie-sky: #0284c7;
+      --ie-gold: #eab308;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f8fafc 48%, #fefce8 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .game-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 12px 32px -14px rgba(15, 41, 74, 0.14);
+    }
+
+    .hero-identity-banner {
+      background: linear-gradient(125deg, #0f294a 0%, #0c4a6e 58%, #1e3a8a 100%);
+      box-shadow: 0 16px 34px -14px rgba(15, 41, 74, 0.35);
+    }
+
+    .btn-primary-ie {
+      background: linear-gradient(135deg, #0284c7 0%, #0f294a 100%);
+      color: #ffffff;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary-ie:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-ie:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-gold-ie {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #0f294a;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-gold-ie:hover:not(:disabled) {
+      filter: brightness(1.04);
+      box-shadow: 0 8px 18px -6px rgba(202, 138, 4, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .mode-tab-active {
+      background-color: #0f294a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(15, 41, 74, 0.45);
+    }
+
+    .mode-tab-inactive {
+      background-color: transparent;
+      color: #334155;
+    }
+
+    .mode-tab-inactive:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .timer-urgent {
+      animation: pulseGentle 0.7s infinite;
+      color: #e11d48 !important;
+    }
+
+    @keyframes deltaPop {
+      0% { transform: translateY(4px) scale(0.96); opacity: 0.7; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .delta-pop {
+      animation: deltaPop 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased selection:bg-sky-200 selection:text-slate-900">
+  <!-- Top Navigation & Branding Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Brand Identity + Logo -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-slate-900 border border-amber-300/70 flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            id="brand-logo-img"
+            src="https://placehold.co/96x96/0f294a/facc15?text=IE&font=inter"
+            alt="Imagine English Logo"
+            class="w-full h-full object-cover"
+            onerror="this.onerror=null; this.src='https://placehold.co/96x96/0f294a/facc15?text=IE';"
+          />
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full">
+              Recall Only • Module 1 • Level A1
+            </span>
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+              English Buddies Vocabulary &amp; Spelling Challenge
+            </h1>
+          </div>
+          <p class="text-xs text-slate-500 truncate">
+            Designed by <strong class="text-slate-700 font-semibold">Anastâncio Ariel Macuácua</strong> • Imagine Skill Coaching &amp; Consulting
+          </p>
+        </div>
+      </div>
+
+      <!-- Game Mode Tabs & Utility Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <nav aria-label="Game Modes" class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 flex-wrap">
+          <button
+            id="tab-spelling"
+            type="button"
+            class="mode-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+          >
+            Buddy Spelling &amp; Meaning
+          </button>
+          <button
+            id="tab-spontaneity"
+            type="button"
+            class="mode-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+          >
+            20-Sentence Builder
+          </button>
+          <button
+            id="tab-lightning"
+            type="button"
+            class="mode-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+          >
+            Lightning Round
+          </button>
+        </nav>
+
+        <button
+          id="btn-open-leaderboard"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition flex items-center gap-1.5"
+        >
+          <span>🏆</span>
+          <span>Standings</span>
+        </button>
+
+        <button
+          id="btn-toggle-host-drawer"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition flex items-center gap-1.5"
+          aria-expanded="false"
+          aria-controls="host-sync-panel"
+        >
+          <span>⚙️</span>
+          <span>Host Sync</span>
+        </button>
+
+        <button
+          id="btn-toggle-sound"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition"
+          title="Toggle sound effects"
+        >
+          🔊 Sound: On
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 text-xs sm:text-sm font-medium shadow-xl border border-slate-700"
+  ></div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- PROMINENT COMPETITOR DISPLAY BADGE RIGHT NEXT TO POINTS EARNED -->
+    <section
+      aria-label="Active Competitor Badge and Points Earned"
+      class="hero-identity-banner rounded-3xl p-5 sm:p-6 text-white"
+    >
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <!-- Large Prominent Competitor Badge -->
+        <div class="min-w-0 space-y-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span
+              id="banner-mode-type-pill"
+              class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-300 text-slate-950"
+            >
+              SOLO PLAYER
+            </span>
+            <span
+              id="banner-id-pill"
+              class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-white/15 text-sky-100 border border-white/15"
+            >
+              ID: SOLO-MARIA
+            </span>
+            <span
+              id="banner-sub-identity"
+              class="text-xs font-medium text-sky-200"
+            >
+              Individual Competitor
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="text-xs uppercase tracking-widest text-sky-300 font-bold shrink-0">
+              Competing Now:
+            </span>
+            <div class="inline-flex items-center rounded-2xl bg-white/12 border border-white/25 px-4 py-1.5 max-w-full">
+              <h2
+                id="banner-prominent-name"
+                class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white break-words"
+              >
+                Maria
+              </h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- Points Earned Counter + Streak & Words Done -->
+        <div class="flex flex-wrap sm:flex-nowrap items-stretch gap-3 shrink-0">
+          <div class="rounded-2xl bg-white text-slate-900 px-5 py-3.5 min-w-[172px] shadow-md flex flex-col justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+              Points Earned
+            </span>
+            <div class="flex items-baseline justify-between gap-2 mt-0.5">
+              <span
+                id="hud-score"
+                class="text-3xl sm:text-4xl font-black text-sky-700 tabular-nums leading-none"
+              >
+                0
+              </span>
+              <span
+                id="banner-delta-badge"
+                class="delta-pop text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 tabular-nums"
+              >
+                +0 pts
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-1 gap-2 justify-center">
+            <div class="rounded-2xl bg-white/12 border border-white/15 px-4 py-2 flex items-center justify-between gap-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Streak</span>
+              <span id="hud-streak" class="text-lg font-extrabold text-amber-300 tabular-nums">0</span>
+            </div>
+            <div class="rounded-2xl bg-white/12 border border-white/15 px-4 py-2 flex items-center justify-between gap-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Words Done</span>
+              <span id="hud-mastered" class="text-sm font-extrabold text-emerald-300 tabular-nums">0/40</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLO PLAYING vs. BUDDY PAIRS SWITCHER & ENTRY FORMS -->
+    <section class="game-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Format Switch:</span>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Solo or Buddy Pair Mode">
+            <button
+              id="btn-format-solo"
+              type="button"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition"
+            >
+              🙋 Solo Playing
+            </button>
+            <button
+              id="btn-format-pair"
+              type="button"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition"
+            >
+              🤝 Buddy Pairs
+            </button>
+          </div>
+          <span id="format-status-badge" class="text-xs font-semibold text-sky-900 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-full">
+            Solo Mode Active (+1 pt / item)
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="select-active-competitor" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 shrink-0">
+            Switch Active:
+          </label>
+          <select
+            id="select-active-competitor"
+            aria-label="Select Active Competitor or Buddy Pair"
+            class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 max-w-[240px]"
+          ></select>
+
+          <button
+            id="btn-reset-progress"
+            type="button"
+            class="text-xs font-bold text-rose-700 hover:text-rose-900 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 transition shrink-0"
+          >
+            Reset Session
+          </button>
+        </div>
+      </div>
+
+      <!-- Solo Player Entry Form -->
+      <form id="solo-entry-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+        <div class="sm:col-span-5">
+          <label for="input-solo-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Your Name (Solo Competitor)
+          </label>
+          <input
+            id="input-solo-name"
+            type="text"
+            placeholder="Type your name — updates big badge live"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+        </div>
+        <div class="sm:col-span-4">
+          <label for="input-solo-custom-id" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Solo ID (Auto-Generated)
+          </label>
+          <input
+            id="input-solo-custom-id"
+            type="text"
+            placeholder="Auto: SOLO-<NAME>"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+        </div>
+        <div class="sm:col-span-3">
+          <button
+            type="submit"
+            class="btn-primary-ie w-full px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold"
+          >
+            Set Solo Player
+          </button>
+        </div>
+      </form>
+
+      <!-- Buddy Pair Entry Form -->
+      <form id="pair-entry-form" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+        <div class="sm:col-span-3">
+          <label for="input-pair-code" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Shared Pair ID
+          </label>
+          <input
+            id="input-pair-code"
+            type="text"
+            placeholder="e.g., PAIR-01"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+        </div>
+        <div class="sm:col-span-4">
+          <label for="input-pair-label" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Buddy Pair Name / Label
+          </label>
+          <input
+            id="input-pair-label"
+            type="text"
+            placeholder="e.g., Leo & Ana"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+        </div>
+        <div class="sm:col-span-3">
+          <label for="input-buddy-player-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Active Player Name Now
+          </label>
+          <input
+            id="input-buddy-player-name"
+            type="text"
+            placeholder="e.g., Leo or Ana"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+        </div>
+        <div class="sm:col-span-2">
+          <button
+            type="submit"
+            class="btn-primary-ie w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold"
+          >
+            Link Pair
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- COLLAPSIBLE HOST SYNC PANEL (COLLAPSED BY DEFAULT) -->
+    <section
+      id="host-sync-panel"
+      aria-label="Host Google Apps Script Sync Settings"
+      class="hidden game-card rounded-2xl p-4 sm:p-5 space-y-4 border-sky-200 bg-sky-50/40"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">
+            Host Sync Settings (Google Apps Script Web App)
+          </h2>
+          <p class="text-xs text-slate-600">
+            Posts <code class="font-mono text-sky-900">modeType</code>, <code class="font-mono text-sky-900">pairId</code>, <code class="font-mono text-sky-900">pairLabel</code>, <code class="font-mono text-sky-900">playerName</code>, <code class="font-mono text-sky-900">deltaPoints</code>, <code class="font-mono text-sky-900">cumulativeScore</code>, <code class="font-mono text-sky-900">streakOrWords</code>, and <code class="font-mono text-sky-900">status</code>.
+          </p>
+        </div>
+        <button
+          id="btn-open-script-modal"
+          type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-sky-900 border border-sky-300 hover:bg-sky-100 transition self-start sm:self-auto"
+        >
+          View &amp; Copy Code.gs
+        </button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <label for="input-webhook-url" class="sr-only">Google Apps Script Web App URL</label>
+        <input
+          id="input-webhook-url"
+          type="url"
+          placeholder="https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
+          class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
+        />
+        <button
+          id="btn-save-webhook"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition shrink-0"
+        >
+          Save URL
+        </button>
+        <button
+          id="btn-test-webhook"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-100 text-sky-950 border border-sky-300 hover:bg-sky-200 transition shrink-0"
+        >
+          Test Sync
+        </button>
+      </div>
+    </section>
+
+    <!-- MODE 1: BUDDY SPELLING & MEANING (RECALL-ONLY, NO HINTS) -->
+    <section id="panel-spelling" class="game-card rounded-3xl p-5 sm:p-7 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Buddy Spelling &amp; Meaning Challenge</h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Listen to the pronunciation, spell the English word from memory, and identify its meaning.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="spelling-level-filter" class="text-xs font-semibold text-slate-600">Level:</label>
+          <select
+            id="spelling-level-filter"
+            class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          >
+            <option value="ALL">All Levels (1–4 • 40 Words)</option>
+            <option value="1">Level 1: Foundations</option>
+            <option value="2">Level 2: Daily Routines</option>
+            <option value="3">Level 3: School &amp; Social</option>
+            <option value="4">Level 4: Expression &amp; Action</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 text-white p-5 sm:p-7 space-y-5">
+        <div class="flex items-center justify-between gap-2 text-xs text-sky-200 flex-wrap">
+          <span id="sp-word-badge" class="font-bold uppercase tracking-wider bg-white/10 px-3 py-1 rounded-full">
+            Word #1 • Level 1
+          </span>
+          <span id="sp-progress-label" class="font-medium text-slate-300">
+            Recall Mode (No Hints)
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-amber-300 font-bold mb-1">Listen &amp; Spell</p>
+            <div id="sp-masked-display" class="text-2xl sm:text-4xl font-extrabold tracking-[0.22em] text-white">
+              _ _ _ _ _
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button
+              id="sp-btn-pronounce"
+              type="button"
+              class="btn-gold-ie px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2"
+            >
+              <span>🔈</span>
+              <span>Pronounce Word</span>
+            </button>
+            <button
+              id="sp-btn-next"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition"
+            >
+              Next Word →
+            </button>
+          </div>
+        </div>
+
+        <form id="sp-form" class="flex flex-col sm:flex-row gap-3 pt-1">
+          <label for="sp-input" class="sr-only">Type spelling</label>
+          <input
+            id="sp-input"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Type the English word spelling..."
+            class="flex-1 rounded-2xl bg-white text-slate-900 placeholder-slate-400 px-4 py-3 text-sm sm:text-base font-bold focus:outline-none focus:ring-4 focus:ring-amber-300/70"
+          />
+          <button
+            type="submit"
+            class="btn-primary-ie px-6 py-3 rounded-2xl text-sm font-extrabold border border-sky-400/30"
+          >
+            Check Spelling
+          </button>
+        </form>
+
+        <div id="sp-meaning-box" class="hidden rounded-2xl bg-white/10 border border-white/15 p-4 space-y-3">
+          <div class="text-xs sm:text-sm font-semibold text-amber-200">
+            Meaning Recall Check: Which meaning matches <span id="sp-meaning-word" class="underline font-extrabold text-white"></span>?
+          </div>
+          <div id="sp-meaning-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <div id="sp-feedback" class="hidden rounded-2xl p-4 text-sm font-semibold border"></div>
+    </section>
+
+    <!-- MODE 2: 20-SENTENCE BUILDER -->
+    <section id="panel-spontaneity" class="hidden game-card rounded-3xl p-5 sm:p-7 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">20-Sentence Builder</h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Write spontaneous English sentences using at least <strong>20 distinct words</strong> from Module 1.
+          </p>
+        </div>
+
+        <div class="w-full md:w-72 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span class="text-slate-700">20-Word Challenge Goal</span>
+            <span id="sb-goal-text" class="text-sky-700 tabular-nums">0 / 20 words</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="sb-goal-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-5 flex items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-800">Target Vocabulary Prompt</span>
+              <div id="sb-target-word" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">—</div>
+              <div id="sb-target-meta" class="text-xs text-slate-600 font-medium mt-0.5">Click "New Prompt Word" to begin</div>
+            </div>
+            <button
+              id="sb-btn-new-word"
+              type="button"
+              class="btn-primary-ie px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0"
+            >
+              New Prompt Word
+            </button>
+          </div>
+
+          <form id="sb-form" class="space-y-3">
+            <label for="sb-textarea" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+              Your Spontaneous English Sentence
+            </label>
+            <textarea
+              id="sb-textarea"
+              rows="3"
+              placeholder="Write a clear, natural sentence using the target word..."
+              class="w-full rounded-2xl border border-slate-300 bg-white p-3.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            ></textarea>
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <span id="sb-live-check" class="text-xs font-semibold text-slate-500">
+                Include the target word to save your sentence.
+              </span>
+              <button
+                type="submit"
+                class="btn-gold-ie px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold"
+              >
+                Save Sentence (+Points)
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-extrabold text-slate-900">Recorded Sentences</h3>
+            <span id="sb-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+              0 saved
+            </span>
+          </div>
+          <div id="sb-log-list" class="flex-1 max-h-80 overflow-y-auto space-y-2.5 pr-1">
+            <div class="rounded-2xl border border-dashed border-slate-300 p-4 text-xs text-slate-500 text-center">
+              No sentences saved yet. Build at least 20 sentences with distinct Module 1 words!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: LIGHTNING ROUND (60s) -->
+    <section id="panel-lightning" class="hidden game-card rounded-3xl p-5 sm:p-7 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Lightning Round (60s Sprint)</h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Spell as many Module 1 words as possible before the 60-second timer ends. Every 3-word streak adds a bonus!
+          </p>
+        </div>
+        <button
+          id="lr-btn-start"
+          type="button"
+          class="btn-gold-ie px-5 py-2.5 rounded-xl text-sm font-extrabold"
+        >
+          ⚡ Start 60s Round
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 sm:gap-4">
+        <div class="rounded-2xl bg-slate-900 text-white p-4 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Time Left</div>
+          <div id="lr-timer" class="text-2xl sm:text-4xl font-extrabold text-amber-400 tabular-nums mt-1">60s</div>
+        </div>
+        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-sky-800 font-bold">Round Score</div>
+          <div id="lr-score" class="text-2xl sm:text-4xl font-extrabold text-sky-900 tabular-nums mt-1">0</div>
+        </div>
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-emerald-800 font-bold">Words Spelled</div>
+          <div id="lr-count" class="text-2xl sm:text-4xl font-extrabold text-emerald-900 tabular-nums mt-1">0</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Current Word Pattern</span>
+            <div id="lr-pattern" class="text-2xl sm:text-3xl font-extrabold tracking-[0.2em] text-slate-900 mt-1">
+              READY
+            </div>
+          </div>
+          <button
+            id="lr-btn-audio"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 transition"
+          >
+            🔈 Hear Word
+          </button>
+        </div>
+
+        <form id="lr-form" class="flex flex-col sm:flex-row gap-3">
+          <label for="lr-input" class="sr-only">Lightning Round spelling input</label>
+          <input
+            id="lr-input"
+            type="text"
+            disabled
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Click 'Start 60s Round' to type fast..."
+            class="flex-1 rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm sm:text-base font-bold text-slate-900 disabled:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+          <button
+            id="lr-btn-submit"
+            type="submit"
+            disabled
+            class="btn-primary-ie px-6 py-3 rounded-2xl text-sm font-extrabold disabled:opacity-40"
+          >
+            Submit
+          </button>
+          <button
+            id="lr-btn-skip"
+            type="button"
+            disabled
+            class="px-4 py-3 rounded-2xl text-sm font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 disabled:opacity-40 transition"
+          >
+            Skip
+          </button>
+        </form>
+
+        <div id="lr-status-msg" class="text-xs sm:text-sm font-semibold text-slate-600 min-h-[1.25rem]"></div>
+      </div>
+
+      <div id="lr-summary-card" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-5 space-y-2">
+        <h3 class="text-base font-extrabold text-amber-950">⚡ Lightning Round Complete!</h3>
+        <p id="lr-summary-text" class="text-sm text-amber-900 font-medium"></p>
+        <div id="lr-word-chips" class="flex flex-wrap gap-1.5 pt-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Standings Modal (Top 2 / Top 3 Qualifier Toggle) -->
+  <div
+    id="leaderboard-modal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="leaderboard-title"
+  >
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+        <div>
+          <h2 id="leaderboard-title" class="text-lg sm:text-xl font-extrabold text-slate-900">
+            🏆 Live Standings — Solo &amp; Buddy Pairs
+          </h2>
+          <p class="text-xs text-slate-500">
+            Ranked by points earned across Solo and Buddy Pair sessions.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <select
+            id="lb-format-filter"
+            aria-label="Filter standings by format"
+            class="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800"
+          >
+            <option value="ALL">All (Solo &amp; Pairs)</option>
+            <option value="SOLO">Solo Only</option>
+            <option value="PAIR">Buddy Pairs Only</option>
+          </select>
+          <button
+            id="btn-lb-top3-toggle"
+            type="button"
+            class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition"
+          >
+            Highlight: Top 2
+          </button>
+          <button
+            id="btn-close-leaderboard"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
+          >
+            ✕ Close
+          </button>
+        </div>
+      </div>
+
+      <form id="lb-add-form" class="flex flex-col sm:flex-row gap-2">
+        <input
+          id="lb-new-entry-input"
+          type="text"
+          placeholder="Add Solo name (e.g., Sofia) or Pair (e.g., PAIR-05: Tom & Mia)"
+          class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500"
+        />
+        <button
+          type="submit"
+          class="btn-primary-ie px-4 py-2 rounded-xl text-xs sm:text-sm font-bold"
+        >
+          + Add Entry
+        </button>
+      </form>
+
+      <div id="lb-rows" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Copyable Google Apps Script (Code.gs) Modal -->
+  <div
+    id="script-modal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="script-modal-title"
+  >
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <h2 id="script-modal-title" class="text-lg font-extrabold text-slate-900">
+            ☁️ Google Apps Script (Code.gs) — modeType &amp; cumulativeScore
+          </h2>
+          <p class="text-xs text-slate-500">
+            Paste into <strong>Extensions &gt; Apps Script</strong>, deploy as a Web App (Anyone), and paste the URL in <strong>Host Sync</strong>.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-copy-codegs"
+            type="button"
+            class="btn-primary-ie px-3.5 py-1.5 rounded-xl text-xs font-bold"
+          >
+            Copy Code.gs
+          </button>
+          <button
+            id="btn-close-script-modal"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
+          >
+            ✕ Close
+          </button>
+        </div>
+      </div>
+
+      <pre id="codegs-snippet" class="rounded-2xl bg-slate-900 text-slate-100 p-4 text-xs overflow-x-auto leading-relaxed font-mono">const SHEET_ID = 'PASTE_YOUR_SPREADSHEET_ID_HERE';
+const LOG_TAB = 'Event Log';
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+
+  try {
+    const data = e && e.postData && e.postData.contents
+      ? JSON.parse(e.postData.contents)
+      : {};
+
+    if (String(data.status || '').toUpperCase() === 'PING') {
+      return jsonResponse({ ok: true, message: 'Connected to Imagine English Live Sheet' });
+    }
+
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const sheet = ss.getSheetByName(LOG_TAB) || ss.getSheets()[0];
+
+    const modeType = String(data.modeType || 'Buddy Pair').trim();
+    const rawId = String(data.pairId || '').trim().toUpperCase();
+    const playerName = String(data.playerName || 'Player').trim();
+    const pairId = rawId || (modeType.toLowerCase() === 'solo'
+      ? 'SOLO-' + playerName.toUpperCase().replace(/[^A-Z0-9]+/g, '-')
+      : 'PAIR-UNASSIGNED');
+    const pairLabel = String(
+      data.pairLabel || (modeType.toLowerCase() === 'solo' ? `${playerName} (Solo)` : pairId)
+    ).trim();
+    const mode = String(data.mode || 'Game').trim();
+    const deltaPoints = Number(data.deltaPoints || 0);
+    const streakOrWords = String(data.streakOrWords || '').trim();
+    const status = String(data.status || 'Active').trim();
+
+    const lastRow = sheet.getLastRow();
+    let priorScore = 0;
+
+    if (lastRow >= 2) {
+      const ids = sheet.getRange(2, 2, lastRow - 1, 1).getValues().flat();
+      const deltas = sheet.getRange(2, 7, lastRow - 1, 1).getValues().flat();
+      for (let i = 0; i < ids.length; i++) {
+        if (String(ids[i]).trim().toUpperCase() === pairId) {
+          priorScore += Number(deltas[i] || 0);
+        }
+      }
+    }
+
+    const cumulativeScore = typeof data.cumulativeScore === 'number' && !isNaN(data.cumulativeScore)
+      ? Number(data.cumulativeScore)
+      : priorScore + deltaPoints;
+    const timestamp = data.timestamp ? new Date(data.timestamp) : new Date();
+
+    sheet.appendRow([
+      timestamp,
+      pairId,
+      pairLabel,
+      playerName,
+      modeType,
+      mode,
+      deltaPoints,
+      cumulativeScore,
+      streakOrWords,
+      status
+    ]);
+
+    return jsonResponse({
+      ok: true,
+      pairId: pairId,
+      modeType: modeType,
+      cumulativeScore: cumulativeScore
+    });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: err.message });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet() {
+  return jsonResponse({
+    ok: true,
+    service: 'Imagine English Solo & Buddy Pair Live Scores'
+  });
+}
+
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div
+    id="reset-confirm-modal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reset-confirm-title"
+  >
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h2 id="reset-confirm-title" class="text-lg font-extrabold text-slate-900">
+        Reset Session Progress?
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        This clears local points, streaks, completed word counts, and recorded sentences in this browser so you can start a fresh Solo or Buddy Pairs round. Your saved Webhook URL and branding remain intact.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button
+          id="btn-cancel-reset"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
+        >
+          Cancel
+        </button>
+        <button
+          id="btn-confirm-reset"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-600 text-white hover:bg-rose-700 transition"
+        >
+          Confirm Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Attribution -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
+      <div>
+        <strong class="text-slate-900">Imagine English</strong> • Speak English — Level A1 — Teenagers (12–17)
+      </div>
+      <div>
+        Designed by <strong class="text-slate-900">Anastâncio Ariel Macuácua</strong> • Imagine Skill Coaching &amp; Consulting
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // All 40 Module 1 vocabulary words across Levels 1-4 (recall-only data; no hints)
+      const VOCABULARY_LIST = [
+        { id: 1, word: 'hello', level: 1, meaning: 'A friendly greeting when meeting someone' },
+        { id: 2, word: 'friend', level: 1, meaning: 'Someone you like and spend time with' },
+        { id: 3, word: 'school', level: 1, meaning: 'A place where students learn with teachers' },
+        { id: 4, word: 'book', level: 1, meaning: 'Pages bound together with words or pictures to read' },
+        { id: 5, word: 'pencil', level: 1, meaning: 'A tool with graphite used for writing or drawing' },
+        { id: 6, word: 'teacher', level: 1, meaning: 'A person who helps students learn new skills' },
+        { id: 7, word: 'student', level: 1, meaning: 'A person who studies at school or in a class' },
+        { id: 8, word: 'name', level: 1, meaning: 'The word or words a person is called' },
+        { id: 9, word: 'water', level: 1, meaning: 'A clear liquid people drink every day' },
+        { id: 10, word: 'family', level: 1, meaning: 'Parents, children, and relatives close to you' },
+        { id: 11, word: 'morning', level: 2, meaning: 'The early part of the day before noon' },
+        { id: 12, word: 'breakfast', level: 2, meaning: 'The first meal of the day in the morning' },
+        { id: 13, word: 'homework', level: 2, meaning: 'School tasks assigned to do outside class' },
+        { id: 14, word: 'listen', level: 2, meaning: 'To pay attention and hear sounds carefully' },
+        { id: 15, word: 'speak', level: 2, meaning: 'To say words out loud in a language' },
+        { id: 16, word: 'write', level: 2, meaning: 'To form letters or words on paper or screen' },
+        { id: 17, word: 'read', level: 2, meaning: 'To look at written words and understand them' },
+        { id: 18, word: 'play', level: 2, meaning: 'To take part in a game, sport, or fun activity' },
+        { id: 19, word: 'sleep', level: 2, meaning: 'To rest with eyes closed at night' },
+        { id: 20, word: 'house', level: 2, meaning: 'A building where people live as a home' },
+        { id: 21, word: 'question', level: 3, meaning: 'Something asked to get information or an answer' },
+        { id: 22, word: 'answer', level: 3, meaning: 'A response or solution to a question' },
+        { id: 23, word: 'together', level: 3, meaning: 'With each other in the same place or activity' },
+        { id: 24, word: 'practice', level: 3, meaning: 'Repeating an activity to get better at it' },
+        { id: 25, word: 'favorite', level: 3, meaning: 'Liked the most above all others' },
+        { id: 26, word: 'weekend', level: 3, meaning: 'Saturday and Sunday when many rest or relax' },
+        { id: 27, word: 'music', level: 3, meaning: 'Vocal or instrumental sounds arranged harmoniously' },
+        { id: 28, word: 'movie', level: 3, meaning: 'A recorded story with moving images and sound' },
+        { id: 29, word: 'market', level: 3, meaning: 'A place where people buy and sell goods or food' },
+        { id: 30, word: 'travel', level: 3, meaning: 'To go from one place to another, often far away' },
+        { id: 31, word: 'confident', level: 4, meaning: 'Feeling sure of yourself and your abilities' },
+        { id: 32, word: 'curious', level: 4, meaning: 'Eager to know or learn new things' },
+        { id: 33, word: 'improve', level: 4, meaning: 'To become better or make something stronger' },
+        { id: 34, word: 'challenge', level: 4, meaning: 'A difficult task that tests effort and skill' },
+        { id: 35, word: 'remember', level: 4, meaning: 'To bring information back into your mind' },
+        { id: 36, word: 'understand', level: 4, meaning: 'To grasp the meaning or how something works' },
+        { id: 37, word: 'create', level: 4, meaning: 'To make or bring something new into existence' },
+        { id: 38, word: 'share', level: 4, meaning: 'To give part of something or use it with others' },
+        { id: 39, word: 'celebrate', level: 4, meaning: 'To mark a happy event or achievement' },
+        { id: 40, word: 'future', level: 4, meaning: 'The time that has not happened yet' }
+      ];
+
+      const STORAGE_KEY = 'imagine_english_buddies_zoom_v5';
+
+      function normalizeCompetitorKey(raw) {
+        return String(raw || '')
+          .trim()
+          .toUpperCase()
+          .replace(/[^A-Z0-9_-]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      function createDefaultState() {
+        return {
+          activeMode: 'spelling',
+          competitionFormat: 'SOLO',
+          webhookUrl: '',
+          topHighlightCount: 2,
+          soundEnabled: true,
+          activeCompetitorId: 'SOLO-MARIA',
+          lastDeltaPoints: 0,
+          streak: 0,
+          masteredIds: [],
+          competitors: [
+            { id: 'SOLO-MARIA', format: 'SOLO', label: 'Maria (Solo)', playerName: 'Maria', score: 0 },
+            { id: 'SOLO-JOAO', format: 'SOLO', label: 'João (Solo)', playerName: 'João', score: 0 },
+            { id: 'PAIR-01', format: 'PAIR', label: 'Leo & Ana', playerName: 'Leo', score: 0 },
+            { id: 'PAIR-02', format: 'PAIR', label: 'Sam & Bia', playerName: 'Sam', score: 0 }
+          ],
+          spontaneityEntries: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          const list = Array.isArray(parsed.competitors) && parsed.competitors.length
+            ? parsed.competitors
+            : def.competitors;
+          const activeId = list.some((c) => c.id === parsed.activeCompetitorId)
+            ? parsed.activeCompetitorId
+            : list[0].id;
+
+          return {
+            ...def,
+            ...parsed,
+            competitionFormat: parsed.competitionFormat === 'PAIR' ? 'PAIR' : 'SOLO',
+            webhookUrl: typeof parsed.webhookUrl === 'string' ? parsed.webhookUrl : '',
+            topHighlightCount: parsed.topHighlightCount === 3 ? 3 : 2,
+            lastDeltaPoints: typeof parsed.lastDeltaPoints === 'number' ? parsed.lastDeltaPoints : 0,
+            activeCompetitorId: activeId,
+            competitors: list,
+            masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+            spontaneityEntries: Array.isArray(parsed.spontaneityEntries) ? parsed.spontaneityEntries : []
+          };
+        } catch (_err) {
+          return createDefaultState();
+        }
+      }
+
+      const state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimeoutId = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast-banner');
+        toast.textContent = message;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimeoutId);
+        toastTimeoutId = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 3200);
+      }
+
+      // Google Apps Script Web App sync helper including modeType and cumulativeScore
+      function sendWebhookEvent(eventPayload) {
+        const url = String(state.webhookUrl || '').trim();
+        if (!url) return;
+
+        const isPair = (eventPayload.competitionFormat || state.competitionFormat) === 'PAIR';
+        const modeType = eventPayload.modeType || (isPair ? 'Buddy Pair' : 'Solo');
+
+        const body = JSON.stringify({
+          timestamp: new Date().toISOString(),
+          competitionFormat: isPair ? 'PAIR' : 'SOLO',
+          modeType,
+          pairId: eventPayload.competitorId,
+          pairLabel: eventPayload.competitorLabel,
+          competitorId: eventPayload.competitorId,
+          competitorLabel: eventPayload.competitorLabel,
+          playerName: eventPayload.playerName || eventPayload.competitorLabel,
+          mode: eventPayload.mode || state.activeMode,
+          deltaPoints: Number(eventPayload.deltaPoints || 0),
+          cumulativeScore: typeof eventPayload.cumulativeScore === 'number'
+            ? eventPayload.cumulativeScore
+            : 0,
+          streakOrWords: String(eventPayload.streakOrWords || ''),
+          status: String(eventPayload.status || 'Active')
+        });
+
+        try {
+          fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body
+          }).catch(() => {
+            // Keep local scoring resilient during Zoom network blips
+          });
+        } catch (_err) {
+          // Ignore fetch errors in restricted contexts
+        }
+      }
+
+      function setupHostSyncDrawer() {
+        const drawer = document.getElementById('host-sync-panel');
+        const toggleBtn = document.getElementById('btn-toggle-host-drawer');
+        const urlInput = document.getElementById('input-webhook-url');
+        urlInput.value = state.webhookUrl || '';
+
+        toggleBtn.addEventListener('click', () => {
+          const isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', !isHidden);
+          toggleBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+
+        document.getElementById('btn-save-webhook').addEventListener('click', () => {
+          const val = urlInput.value.trim();
+          if (val && !/^https?:\/\//i.test(val)) {
+            showToast('Enter a valid https:// Google Apps Script Web App URL.');
+            return;
+          }
+          state.webhookUrl = val;
+          saveState();
+          showToast(val ? 'Google Apps Script URL saved.' : 'Webhook URL cleared.');
+        });
+
+        document.getElementById('btn-test-webhook').addEventListener('click', () => {
+          const val = urlInput.value.trim() || state.webhookUrl;
+          if (!val) {
+            showToast('Paste your Google Apps Script Web App URL first.');
+            return;
+          }
+          state.webhookUrl = val;
+          saveState();
+          const active = getActiveCompetitor();
+          const isPair = (active && active.format === 'PAIR') || state.competitionFormat === 'PAIR';
+          sendWebhookEvent({
+            competitionFormat: isPair ? 'PAIR' : 'SOLO',
+            modeType: isPair ? 'Buddy Pair' : 'Solo',
+            competitorId: active ? active.id : 'HOST-TEST',
+            competitorLabel: active ? active.label : 'Host Test',
+            playerName: active ? active.playerName : 'Host',
+            mode: 'WebhookTest',
+            deltaPoints: 0,
+            cumulativeScore: active ? active.score : 0,
+            streakOrWords: `Streak: ${state.streak}`,
+            status: 'PING'
+          });
+          showToast('Test ping sent to Google Apps Script Web App.');
+        });
+      }
+
+      // Synthesized Web Audio feedback (no external audio URLs)
+      let audioCtx = null;
+      function playTone(type) {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === 'correct') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.16);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now);
+            osc.stop(now + 0.23);
+          } else if (type === 'bonus') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.setValueAtTime(880, now + 0.09);
+            osc.frequency.setValueAtTime(1046.5, now + 0.18);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            osc.start(now);
+            osc.stop(now + 0.33);
+          } else {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.linearRampToValueAtTime(155, now + 0.2);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now);
+            osc.stop(now + 0.23);
+          }
+        } catch (_err) {
+          // Ignore audio context blocks
+        }
+      }
+
+      function speakWord(word) {
+        if (!word) return;
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(word);
+            utter.lang = 'en-US';
+            utter.rate = 0.92;
+            window.speechSynthesis.speak(utter);
+          } else {
+            showToast(`Target word: "${word.toUpperCase()}"`);
+          }
+        } catch (_err) {
+          showToast(`Target word: "${word.toUpperCase()}"`);
+        }
+      }
+
+      function getActiveCompetitor() {
+        return state.competitors.find((c) => c.id === state.activeCompetitorId) || state.competitors[0];
+      }
+
+      function getAwardPoints() {
+        return state.competitionFormat === 'PAIR' ? 2 : 1;
+      }
+
+      function addPoints(delta, meta) {
+        const comp = getActiveCompetitor();
+        if (!comp) return;
+        comp.score = Math.max(0, comp.score + delta);
+        state.lastDeltaPoints = delta;
+        saveState();
+        renderHUD();
+        renderLeaderboard();
+
+        const isPair = (comp.format || state.competitionFormat) === 'PAIR';
+        if (delta !== 0 || (meta && meta.forceSync)) {
+          sendWebhookEvent({
+            competitionFormat: isPair ? 'PAIR' : 'SOLO',
+            modeType: isPair ? 'Buddy Pair' : 'Solo',
+            competitorId: comp.id,
+            competitorLabel: comp.label,
+            playerName: comp.playerName || comp.label,
+            mode: (meta && meta.mode) || state.activeMode,
+            deltaPoints: delta,
+            cumulativeScore: comp.score,
+            streakOrWords: (meta && meta.streakOrWords) || `Streak: ${state.streak}`,
+            status: (meta && meta.status) || 'Scored'
+          });
+        }
+      }
+
+      function markWordMastered(wordId) {
+        if (!state.masteredIds.includes(wordId)) {
+          state.masteredIds.push(wordId);
+          saveState();
+        }
+      }
+
+      // Updates the prominent competitor display badge live as typing occurs or active player/pair changes
+      function renderProminentIdentityBanner() {
+        const active = getActiveCompetitor();
+        const isPair = state.competitionFormat === 'PAIR';
+        const nameEl = document.getElementById('banner-prominent-name');
+        const typePill = document.getElementById('banner-mode-type-pill');
+        const idPill = document.getElementById('banner-id-pill');
+        const subIdentity = document.getElementById('banner-sub-identity');
+        const deltaBadge = document.getElementById('banner-delta-badge');
+
+        const soloDraft = document.getElementById('input-solo-name').value.trim();
+        const pairDraftLabel = document.getElementById('input-pair-label').value.trim();
+        const pairDraftBuddy = document.getElementById('input-buddy-player-name').value.trim();
+        const pairDraftCode = document.getElementById('input-pair-code').value.trim();
+
+        if (!isPair) {
+          typePill.textContent = 'SOLO PLAYER';
+          typePill.className = 'text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-300 text-slate-950';
+
+          if (soloDraft) {
+            const draftId = normalizeCompetitorKey(document.getElementById('input-solo-custom-id').value) || `SOLO-${normalizeCompetitorKey(soloDraft)}`;
+            nameEl.textContent = soloDraft;
+            idPill.textContent = `ID: ${draftId}`;
+            subIdentity.textContent = 'Solo Mode • Click "Set Solo Player" to confirm';
+          } else if (active) {
+            nameEl.textContent = active.playerName || active.label.replace(/\s*\(Solo\)\s*$/i, '') || active.label;
+            idPill.textContent = `ID: ${active.id}`;
+            subIdentity.textContent = `${active.label} • Solo Competition`;
+          } else {
+            nameEl.textContent = 'Solo Player';
+            idPill.textContent = 'ID: SOLO-01';
+            subIdentity.textContent = 'Solo Competition';
+          }
+        } else {
+          typePill.textContent = 'BUDDY PAIR';
+          typePill.className = 'text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-300 text-slate-950';
+
+          const displayPairName = pairDraftLabel || (active && active.format === 'PAIR' ? active.label : 'Buddy Pair');
+          const displayBuddy = pairDraftBuddy || (active && active.format === 'PAIR' ? active.playerName : '');
+          const displayCode = normalizeCompetitorKey(pairDraftCode) || (active && active.format === 'PAIR' ? active.id : 'PAIR-01');
+
+          nameEl.textContent = displayPairName;
+          idPill.textContent = `PAIR ID: ${displayCode}`;
+          subIdentity.textContent = displayBuddy
+            ? `Active Turn: ${displayBuddy} • Linked Pair Session`
+            : 'Linked Remote Pair Session';
+        }
+
+        const delta = Number(state.lastDeltaPoints || 0);
+        deltaBadge.textContent = delta >= 0 ? `+${delta} pts` : `${delta} pts`;
+        deltaBadge.classList.remove('delta-pop');
+        void deltaBadge.offsetWidth;
+        deltaBadge.classList.add('delta-pop');
+      }
+
+      function renderFormatUI() {
+        const isPair = state.competitionFormat === 'PAIR';
+        const soloBtn = document.getElementById('btn-format-solo');
+        const pairBtn = document.getElementById('btn-format-pair');
+        const badge = document.getElementById('format-status-badge');
+        const soloForm = document.getElementById('solo-entry-form');
+        const pairForm = document.getElementById('pair-entry-form');
+
+        if (!isPair) {
+          soloBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-sky-900 shadow-2xs';
+          pairBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+          badge.textContent = 'Solo Mode Active (+1 pt / item)';
+          soloForm.classList.remove('hidden');
+          pairForm.classList.add('hidden');
+        } else {
+          pairBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-sky-900 shadow-2xs';
+          soloBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+          badge.textContent = 'Buddy Pairs Active (+2 pts / item • Shared Pair ID)';
+          pairForm.classList.remove('hidden');
+          soloForm.classList.add('hidden');
+        }
+      }
+
+      function renderHUD() {
+        renderFormatUI();
+        renderProminentIdentityBanner();
+
+        const selectEl = document.getElementById('select-active-competitor');
+        selectEl.innerHTML = state.competitors
+          .map((c) => {
+            const tag = c.format === 'PAIR' ? 'Pair' : 'Solo';
+            return `<option value="${escapeHtml(c.id)}" ${c.id === state.activeCompetitorId ? 'selected' : ''}>[${tag}] ${escapeHtml(c.label)} (${c.score} pts)</option>`;
+          })
+          .join('');
+
+        const activeComp = getActiveCompetitor();
+        document.getElementById('hud-score').textContent = String(activeComp ? activeComp.score : 0);
+        document.getElementById('hud-streak').textContent = String(state.streak);
+        document.getElementById('hud-mastered').textContent = `${state.masteredIds.length}/${VOCABULARY_LIST.length}`;
+
+        const soundBtn = document.getElementById('btn-toggle-sound');
+        soundBtn.textContent = state.soundEnabled ? '🔊 Sound: On' : '🔇 Sound: Off';
+      }
+
+      function setupCompetitionFormatControls() {
+        document.getElementById('btn-format-solo').addEventListener('click', () => {
+          state.competitionFormat = 'SOLO';
+          const current = getActiveCompetitor();
+          if (!current || current.format !== 'SOLO') {
+            const firstSolo = state.competitors.find((c) => c.format === 'SOLO');
+            if (firstSolo) state.activeCompetitorId = firstSolo.id;
+          }
+          saveState();
+          renderHUD();
+          showToast('Switched to Solo Playing.');
+        });
+
+        document.getElementById('btn-format-pair').addEventListener('click', () => {
+          state.competitionFormat = 'PAIR';
+          const current = getActiveCompetitor();
+          if (!current || current.format !== 'PAIR') {
+            const firstPair = state.competitors.find((c) => c.format === 'PAIR');
+            if (firstPair) state.activeCompetitorId = firstPair.id;
+          }
+          saveState();
+          renderHUD();
+          showToast('Switched to Buddy Pairs.');
+        });
+
+        const soloNameInput = document.getElementById('input-solo-name');
+        const soloIdInput = document.getElementById('input-solo-custom-id');
+
+        soloNameInput.addEventListener('input', () => {
+          const slug = normalizeCompetitorKey(soloNameInput.value);
+          if (slug && !soloIdInput.dataset.manual) {
+            soloIdInput.value = `SOLO-${slug}`;
+          }
+          renderProminentIdentityBanner();
+        });
+
+        soloIdInput.addEventListener('input', () => {
+          soloIdInput.dataset.manual = soloIdInput.value.trim() ? '1' : '';
+          renderProminentIdentityBanner();
+        });
+
+        document.getElementById('solo-entry-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const studentName = soloNameInput.value.trim();
+          if (!studentName) {
+            showToast('Enter your name first.');
+            return;
+          }
+          const slug = normalizeCompetitorKey(studentName) || 'PLAYER';
+          const customId = normalizeCompetitorKey(soloIdInput.value);
+          const compId = customId || `SOLO-${slug}`;
+          const label = `${studentName} (Solo)`;
+
+          const existing = state.competitors.find((c) => c.id === compId);
+          if (existing) {
+            existing.label = label;
+            existing.playerName = studentName;
+            existing.format = 'SOLO';
+          } else {
+            state.competitors.push({
+              id: compId,
+              format: 'SOLO',
+              label,
+              playerName: studentName,
+              score: 0
+            });
+          }
+
+          state.competitionFormat = 'SOLO';
+          state.activeCompetitorId = compId;
+          state.lastDeltaPoints = 0;
+          soloNameInput.value = '';
+          soloIdInput.value = '';
+          soloIdInput.dataset.manual = '';
+          saveState();
+          renderHUD();
+          renderLeaderboard();
+
+          const activeNow = getActiveCompetitor();
+          sendWebhookEvent({
+            competitionFormat: 'SOLO',
+            modeType: 'Solo',
+            competitorId: compId,
+            competitorLabel: label,
+            playerName: studentName,
+            mode: 'JoinedSolo',
+            deltaPoints: 0,
+            cumulativeScore: activeNow ? activeNow.score : 0,
+            streakOrWords: `Streak: ${state.streak}`,
+            status: 'Joined'
+          });
+          showToast(`Now competing as ${studentName} (${compId}).`);
+        });
+
+        const pairCodeInput = document.getElementById('input-pair-code');
+        const pairLabelInputEl = document.getElementById('input-pair-label');
+        const buddyNameInputEl = document.getElementById('input-buddy-player-name');
+
+        [pairCodeInput, pairLabelInputEl, buddyNameInputEl].forEach((el) => {
+          el.addEventListener('input', renderProminentIdentityBanner);
+        });
+
+        document.getElementById('pair-entry-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const rawCode = pairCodeInput.value.trim();
+          const pairLabelVal = pairLabelInputEl.value.trim();
+          const activePlayer = buddyNameInputEl.value.trim();
+
+          const pairId = normalizeCompetitorKey(rawCode || pairLabelVal);
+          if (!pairId) {
+            showToast('Enter a shared Pair ID or Buddy Pair Name.');
+            return;
+          }
+
+          const pairLabel = pairLabelVal || pairId;
+          const playerName = activePlayer || pairLabel;
+          const existing = state.competitors.find((c) => c.id === pairId);
+
+          if (existing) {
+            existing.format = 'PAIR';
+            if (pairLabelVal) existing.label = pairLabelVal;
+            existing.playerName = playerName;
+          } else {
+            state.competitors.push({
+              id: pairId,
+              format: 'PAIR',
+              label: pairLabel,
+              playerName,
+              score: 0
+            });
+          }
+
+          state.competitionFormat = 'PAIR';
+          state.activeCompetitorId = pairId;
+          state.lastDeltaPoints = 0;
+          buddyNameInputEl.value = '';
+          saveState();
+          renderHUD();
+          renderLeaderboard();
+
+          const activeNow = getActiveCompetitor();
+          sendWebhookEvent({
+            competitionFormat: 'PAIR',
+            modeType: 'Buddy Pair',
+            competitorId: pairId,
+            competitorLabel: pairLabel,
+            playerName,
+            mode: 'JoinedPair',
+            deltaPoints: 0,
+            cumulativeScore: activeNow ? activeNow.score : 0,
+            streakOrWords: `Streak: ${state.streak}`,
+            status: `ActiveBuddy:${playerName}`
+          });
+          showToast(`Linked to ${pairLabel} (${pairId}).`);
+        });
+      }
+
+      // Game mode tab switcher
+      function setActiveMode(mode) {
+        state.activeMode = mode;
+        saveState();
+
+        const tabs = {
+          spelling: document.getElementById('tab-spelling'),
+          spontaneity: document.getElementById('tab-spontaneity'),
+          lightning: document.getElementById('tab-lightning')
+        };
+        const panels = {
+          spelling: document.getElementById('panel-spelling'),
+          spontaneity: document.getElementById('panel-spontaneity'),
+          lightning: document.getElementById('panel-lightning')
+        };
+
+        Object.keys(tabs).forEach((key) => {
+          const isCurrent = key === mode;
+          tabs[key].classList.toggle('mode-tab-active', isCurrent);
+          tabs[key].classList.toggle('mode-tab-inactive', !isCurrent);
+          tabs[key].setAttribute('aria-pressed', String(isCurrent));
+          panels[key].classList.toggle('hidden', !isCurrent);
+        });
+      }
+
+      // Mode 1: Buddy Spelling & Meaning
+      let spPool = [...VOCABULARY_LIST];
+      let spCurrent = null;
+      let spSpellingPassed = false;
+
+      function getFilteredSpellingPool() {
+        const lvl = document.getElementById('spelling-level-filter').value;
+        if (lvl === 'ALL') return [...VOCABULARY_LIST];
+        return VOCABULARY_LIST.filter((w) => String(w.level) === lvl);
+      }
+
+      function pickNextSpellingWord() {
+        spPool = getFilteredSpellingPool();
+        if (!spPool.length) spPool = [...VOCABULARY_LIST];
+        const candidates = spCurrent && spPool.length > 1
+          ? spPool.filter((w) => w.id !== spCurrent.id)
+          : spPool;
+        spCurrent = candidates[Math.floor(Math.random() * candidates.length)];
+        spSpellingPassed = false;
+        renderSpellingCard();
+      }
+
+      function renderSpellingCard() {
+        if (!spCurrent) return;
+        const masked = spCurrent.word.split('').map(() => '_').join(' ');
+        document.getElementById('sp-word-badge').textContent = `Word #${spCurrent.id} • Level ${spCurrent.level}`;
+        document.getElementById('sp-masked-display').textContent = masked;
+        document.getElementById('sp-input').value = '';
+        document.getElementById('sp-meaning-box').classList.add('hidden');
+        document.getElementById('sp-feedback').classList.add('hidden');
+        document.getElementById('sp-input').focus();
+      }
+
+      function buildMeaningOptions(correctItem) {
+        const distractors = VOCABULARY_LIST
+          .filter((item) => item.id !== correctItem.id)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        return [correctItem, ...distractors].sort(() => Math.random() - 0.5);
+      }
+
+      function showMeaningCheck(item) {
+        const box = document.getElementById('sp-meaning-box');
+        const wordSpan = document.getElementById('sp-meaning-word');
+        const optionsContainer = document.getElementById('sp-meaning-options');
+
+        wordSpan.textContent = item.word;
+        const options = buildMeaningOptions(item);
+        optionsContainer.innerHTML = '';
+
+        options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'text-left rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-white transition';
+          btn.textContent = opt.meaning;
+          btn.addEventListener('click', () => {
+            const fb = document.getElementById('sp-feedback');
+            if (opt.id === item.id) {
+              const bonus = getAwardPoints();
+              addPoints(bonus, {
+                mode: 'SpellingMeaning',
+                streakOrWords: `Streak: ${state.streak} | Word: ${item.word}`,
+                status: 'MeaningVerified'
+              });
+              playTone('bonus');
+              fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-emerald-50 text-emerald-950 border border-emerald-200';
+              fb.innerHTML = `🌟 Meaning verified! <strong>${escapeHtml(item.word)}</strong>: ${escapeHtml(item.meaning)} (+${bonus} bonus pts)`;
+              fb.classList.remove('hidden');
+              box.classList.add('hidden');
+            } else {
+              playTone('wrong');
+              fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-amber-50 text-amber-950 border border-amber-200';
+              fb.innerHTML = `Not quite that meaning for <strong>${escapeHtml(item.word)}</strong>. Try another option above!`;
+              fb.classList.remove('hidden');
+            }
+          });
+          optionsContainer.appendChild(btn);
+        });
+
+        box.classList.remove('hidden');
+      }
+
+      function setupSpellingMode() {
+        document.getElementById('spelling-level-filter').addEventListener('change', () => {
+          pickNextSpellingWord();
+        });
+
+        document.getElementById('sp-btn-pronounce').addEventListener('click', () => {
+          if (spCurrent) speakWord(spCurrent.word);
+        });
+
+        document.getElementById('sp-btn-next').addEventListener('click', () => {
+          pickNextSpellingWord();
+        });
+
+        document.getElementById('sp-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!spCurrent) return;
+          const inputEl = document.getElementById('sp-input');
+          const attempt = inputEl.value.trim().toLowerCase();
+          const fb = document.getElementById('sp-feedback');
+
+          if (!attempt) {
+            fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-slate-100 text-slate-800 border border-slate-200';
+            fb.textContent = 'Type a spelling attempt first.';
+            fb.classList.remove('hidden');
+            return;
+          }
+
+          if (attempt === spCurrent.word.toLowerCase()) {
+            const earned = getAwardPoints();
+            state.streak += 1;
+            markWordMastered(spCurrent.id);
+            addPoints(earned, {
+              mode: 'Spelling',
+              streakOrWords: `Streak: ${state.streak} | Word: ${spCurrent.word}`,
+              status: 'CorrectSpelling'
+            });
+            playTone(state.streak % 3 === 0 ? 'bonus' : 'correct');
+
+            document.getElementById('sp-masked-display').textContent = spCurrent.word.toUpperCase().split('').join(' ');
+            fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-emerald-50 text-emerald-950 border border-emerald-200';
+            fb.innerHTML = `✅ Great job! <strong>${escapeHtml(spCurrent.word)}</strong> is spelled correctly! (+${earned} pts • Streak: ${state.streak})`;
+            fb.classList.remove('hidden');
+
+            if (!spSpellingPassed) {
+              spSpellingPassed = true;
+              showMeaningCheck(spCurrent);
+            }
+          } else {
+            state.streak = 0;
+            state.lastDeltaPoints = 0;
+            saveState();
+            renderHUD();
+            playTone('wrong');
+
+            const active = getActiveCompetitor();
+            const isPair = (active && active.format === 'PAIR') || state.competitionFormat === 'PAIR';
+            sendWebhookEvent({
+              competitionFormat: isPair ? 'PAIR' : 'SOLO',
+              modeType: isPair ? 'Buddy Pair' : 'Solo',
+              competitorId: active ? active.id : 'UNKNOWN',
+              competitorLabel: active ? active.label : 'Unknown',
+              playerName: active ? active.playerName : 'Player',
+              mode: 'Spelling',
+              deltaPoints: 0,
+              cumulativeScore: active ? active.score : 0,
+              streakOrWords: `Streak: 0 | Target: ${spCurrent.word}`,
+              status: 'RetrySpelling'
+            });
+
+            fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-rose-50 text-rose-950 border border-rose-200';
+            fb.innerHTML = '❌ Not quite — check the letters and try again! (Streak reset to 0)';
+            fb.classList.remove('hidden');
+          }
+        });
+
+        pickNextSpellingWord();
+      }
+
+      // Mode 2: 20-Sentence Builder
+      let sbCurrentWord = null;
+
+      function pickSpontaneityWord() {
+        const usedIds = new Set(state.spontaneityEntries.map((entry) => entry.wordId));
+        const unused = VOCABULARY_LIST.filter((w) => !usedIds.has(w.id));
+        const pool = unused.length ? unused : VOCABULARY_LIST;
+        sbCurrentWord = pool[Math.floor(Math.random() * pool.length)];
+
+        document.getElementById('sb-target-word').textContent = sbCurrentWord.word.toUpperCase();
+        document.getElementById('sb-target-meta').textContent = `Level ${sbCurrentWord.level} • Module 1 Word #${sbCurrentWord.id}`;
+        updateSpontaneityChecker();
+      }
+
+      function sentenceContainsWord(sentence, targetWord) {
+        if (!sentence || !targetWord) return false;
+        const escaped = targetWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`\\b${escaped}(s|es|ed|ing)?\\b`, 'i');
+        return regex.test(sentence);
+      }
+
+      function updateSpontaneityChecker() {
+        const text = document.getElementById('sb-textarea').value.trim();
+        const checker = document.getElementById('sb-live-check');
+        if (!sbCurrentWord) return;
+
+        if (!text) {
+          checker.className = 'text-xs font-semibold text-slate-500';
+          checker.textContent = `Use "${sbCurrentWord.word}" in a complete sentence.`;
+          return;
+        }
+
+        if (sentenceContainsWord(text, sbCurrentWord.word)) {
+          checker.className = 'text-xs font-bold text-emerald-700';
+          checker.textContent = `✓ Target word "${sbCurrentWord.word}" detected in your sentence!`;
+        } else {
+          checker.className = 'text-xs font-semibold text-amber-700';
+          checker.textContent = `Include "${sbCurrentWord.word}" in your sentence before saving.`;
+        }
+      }
+
+      function renderSpontaneityLog() {
+        const listEl = document.getElementById('sb-log-list');
+        const countBadge = document.getElementById('sb-count-badge');
+        const goalText = document.getElementById('sb-goal-text');
+        const goalBar = document.getElementById('sb-goal-bar');
+
+        const uniqueWordCount = new Set(state.spontaneityEntries.map((e) => e.wordId)).size;
+        const cappedPercent = Math.min(100, Math.round((uniqueWordCount / 20) * 100));
+
+        countBadge.textContent = `${state.spontaneityEntries.length} saved`;
+        goalText.textContent = `${uniqueWordCount} / 20 words`;
+        goalBar.style.width = `${cappedPercent}%`;
+
+        if (!state.spontaneityEntries.length) {
+          listEl.innerHTML = `
+            <div class="rounded-2xl border border-dashed border-slate-300 p-4 text-xs text-slate-500 text-center">
+              No sentences saved yet. Build at least 20 sentences with distinct Module 1 words!
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = state.spontaneityEntries
+          .slice()
+          .reverse()
+          .map((entry, idx) => {
+            const num = state.spontaneityEntries.length - idx;
+            return `
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
+                <div class="flex items-center justify-between text-[11px] font-bold">
+                  <span class="text-sky-800">#${num} • Word: <span class="uppercase">${escapeHtml(entry.word)}</span></span>
+                  <span class="text-slate-500">${escapeHtml(entry.competitorLabel || 'Imagine English')}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-800 font-medium leading-snug">"${escapeHtml(entry.sentence)}"</p>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function setupSpontaneityMode() {
+        document.getElementById('sb-btn-new-word').addEventListener('click', () => {
+          pickSpontaneityWord();
+        });
+
+        document.getElementById('sb-textarea').addEventListener('input', () => {
+          updateSpontaneityChecker();
+        });
+
+        document.getElementById('sb-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!sbCurrentWord) pickSpontaneityWord();
+          const textarea = document.getElementById('sb-textarea');
+          const sentence = textarea.value.trim();
+
+          if (!sentence) {
+            showToast('Write a sentence before saving.');
+            return;
+          }
+
+          if (!sentenceContainsWord(sentence, sbCurrentWord.word)) {
+            playTone('wrong');
+            showToast(`Include the target word "${sbCurrentWord.word}" in your sentence.`);
+            return;
+          }
+
+          const active = getActiveCompetitor();
+          state.spontaneityEntries.push({
+            wordId: sbCurrentWord.id,
+            word: sbCurrentWord.word,
+            sentence,
+            competitorLabel: active ? active.label : 'Imagine English'
+          });
+
+          const uniqueCount = new Set(state.spontaneityEntries.map((entry) => entry.wordId)).size;
+          const pts = getAwardPoints();
+          state.streak += 1;
+          markWordMastered(sbCurrentWord.id);
+          addPoints(pts, {
+            mode: 'Spontaneity20',
+            streakOrWords: `${uniqueCount}/20 words | Streak: ${state.streak}`,
+            status: 'SentenceSaved'
+          });
+          playTone('correct');
+
+          textarea.value = '';
+          renderSpontaneityLog();
+          pickSpontaneityWord();
+          showToast(`Saved sentence with "${sbCurrentWord.word}" (+${pts} pts)!`);
+        });
+
+        pickSpontaneityWord();
+        renderSpontaneityLog();
+      }
+
+      // Mode 3: Lightning Round (60s)
+      const lrDuration = 60;
+      let lrTimeLeft = lrDuration;
+      let lrTimerId = null;
+      let lrActive = false;
+      let lrCurrentWord = null;
+      let lrRoundScore = 0;
+      let lrCorrectCount = 0;
+      let lrStreak = 0;
+      let lrUsedWords = [];
+
+      function pickLightningWord() {
+        const candidates = lrCurrentWord
+          ? VOCABULARY_LIST.filter((w) => w.id !== lrCurrentWord.id)
+          : VOCABULARY_LIST;
+        lrCurrentWord = candidates[Math.floor(Math.random() * candidates.length)];
+        document.getElementById('lr-pattern').textContent = lrCurrentWord.word
+          .split('')
+          .map(() => '_')
+          .join(' ');
+      }
+
+      function updateLightningHUD() {
+        const timerEl = document.getElementById('lr-timer');
+        timerEl.textContent = `${lrTimeLeft}s`;
+        timerEl.classList.toggle('timer-urgent', lrActive && lrTimeLeft <= 10);
+        document.getElementById('lr-score').textContent = String(lrRoundScore);
+        document.getElementById('lr-count').textContent = String(lrCorrectCount);
+      }
+
+      function finishLightningRound() {
+        clearInterval(lrTimerId);
+        lrTimerId = null;
+        lrActive = false;
+
+        document.getElementById('lr-input').disabled = true;
+        document.getElementById('lr-btn-submit').disabled = true;
+        document.getElementById('lr-btn-skip').disabled = true;
+        document.getElementById('lr-btn-start').disabled = false;
+        document.getElementById('lr-timer').classList.remove('timer-urgent');
+        document.getElementById('lr-pattern').textContent = 'TIME UP!';
+
+        const active = getActiveCompetitor();
+        const isPair = (active && active.format === 'PAIR') || state.competitionFormat === 'PAIR';
+        sendWebhookEvent({
+          competitionFormat: isPair ? 'PAIR' : 'SOLO',
+          modeType: isPair ? 'Buddy Pair' : 'Solo',
+          competitorId: active ? active.id : 'UNKNOWN',
+          competitorLabel: active ? active.label : 'Unknown',
+          playerName: active ? active.playerName : 'Player',
+          mode: 'LightningRound',
+          deltaPoints: 0,
+          cumulativeScore: active ? active.score : 0,
+          streakOrWords: `Round Total: ${lrRoundScore} pts | Words: ${lrCorrectCount}`,
+          status: 'RoundFinished'
+        });
+
+        const summaryCard = document.getElementById('lr-summary-card');
+        const summaryText = document.getElementById('lr-summary-text');
+        const chipsEl = document.getElementById('lr-word-chips');
+
+        summaryText.textContent = `You spelled ${lrCorrectCount} word(s) and earned ${lrRoundScore} round point(s)!`;
+        chipsEl.innerHTML = lrUsedWords.length
+          ? lrUsedWords
+              .map((w) => `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-white border border-amber-300 text-amber-950">${escapeHtml(w)}</span>`)
+              .join('')
+          : '<span class="text-xs text-amber-800">No words completed in this sprint — try again!</span>';
+
+        summaryCard.classList.remove('hidden');
+        playTone('bonus');
+      }
+
+      function startLightningRound() {
+        clearInterval(lrTimerId);
+        lrTimeLeft = lrDuration;
+        lrActive = true;
+        lrRoundScore = 0;
+        lrCorrectCount = 0;
+        lrStreak = 0;
+        lrUsedWords = [];
+
+        document.getElementById('lr-summary-card').classList.add('hidden');
+        document.getElementById('lr-status-msg').textContent = 'Go! Type the word you hear and press Enter.';
+        const inputEl = document.getElementById('lr-input');
+        inputEl.disabled = false;
+        inputEl.value = '';
+        document.getElementById('lr-btn-submit').disabled = false;
+        document.getElementById('lr-btn-skip').disabled = false;
+        document.getElementById('lr-btn-start').disabled = true;
+
+        pickLightningWord();
+        updateLightningHUD();
+        inputEl.focus();
+        if (lrCurrentWord) speakWord(lrCurrentWord.word);
+
+        lrTimerId = setInterval(() => {
+          lrTimeLeft -= 1;
+          updateLightningHUD();
+          if (lrTimeLeft <= 0) {
+            lrTimeLeft = 0;
+            updateLightningHUD();
+            finishLightningRound();
+          }
+        }, 1000);
+      }
+
+      function setupLightningMode() {
+        document.getElementById('lr-btn-start').addEventListener('click', startLightningRound);
+
+        document.getElementById('lr-btn-audio').addEventListener('click', () => {
+          if (lrCurrentWord) speakWord(lrCurrentWord.word);
+        });
+
+        document.getElementById('lr-btn-skip').addEventListener('click', () => {
+          if (!lrActive) return;
+          lrStreak = 0;
+          state.streak = 0;
+          state.lastDeltaPoints = 0;
+          saveState();
+          renderHUD();
+          const active = getActiveCompetitor();
+          const isPair = (active && active.format === 'PAIR') || state.competitionFormat === 'PAIR';
+          sendWebhookEvent({
+            competitionFormat: isPair ? 'PAIR' : 'SOLO',
+            modeType: isPair ? 'Buddy Pair' : 'Solo',
+            competitorId: active ? active.id : 'UNKNOWN',
+            competitorLabel: active ? active.label : 'Unknown',
+            playerName: active ? active.playerName : 'Player',
+            mode: 'LightningRound',
+            deltaPoints: 0,
+            cumulativeScore: active ? active.score : 0,
+            streakOrWords: `Skipped: ${lrCurrentWord ? lrCurrentWord.word : ''}`,
+            status: 'Skipped'
+          });
+          document.getElementById('lr-status-msg').textContent = 'Skipped word. Next word!';
+          document.getElementById('lr-input').value = '';
+          document.getElementById('lr-input').focus();
+          pickLightningWord();
+          updateLightningHUD();
+          if (lrCurrentWord) speakWord(lrCurrentWord.word);
+        });
+
+        document.getElementById('lr-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!lrActive || !lrCurrentWord) return;
+
+          const inputEl = document.getElementById('lr-input');
+          const attempt = inputEl.value.trim().toLowerCase();
+          if (!attempt) return;
+
+          if (attempt === lrCurrentWord.word.toLowerCase()) {
+            lrCorrectCount += 1;
+            lrStreak += 1;
+            state.streak += 1;
+            const streakBonus = lrStreak % 3 === 0 ? 2 : 0;
+            const gained = getAwardPoints() + streakBonus;
+            lrRoundScore += gained;
+            lrUsedWords.push(lrCurrentWord.word);
+            markWordMastered(lrCurrentWord.id);
+
+            const active = getActiveCompetitor();
+            if (active) {
+              active.score = Math.max(0, active.score + gained);
+            }
+            state.lastDeltaPoints = gained;
+            saveState();
+            renderHUD();
+            renderLeaderboard();
+            playTone(streakBonus > 0 ? 'bonus' : 'correct');
+
+            const isPair = (active && active.format === 'PAIR') || state.competitionFormat === 'PAIR';
+            sendWebhookEvent({
+              competitionFormat: isPair ? 'PAIR' : 'SOLO',
+              modeType: isPair ? 'Buddy Pair' : 'Solo',
+              competitorId: active ? active.id : 'UNKNOWN',
+              competitorLabel: active ? active.label : 'Unknown',
+              playerName: active ? active.playerName : 'Player',
+              mode: 'LightningRound',
+              deltaPoints: gained,
+              cumulativeScore: active ? active.score : 0,
+              streakOrWords: `LR Streak: ${lrStreak} | Word: ${lrCurrentWord.word}`,
+              status: streakBonus > 0 ? 'LightningStreakBonus' : 'LightningCorrect'
+            });
+
+            document.getElementById('lr-status-msg').textContent =
+              `⚡ Correct! (+${gained} pts${streakBonus ? ` incl. +${streakBonus} streak bonus!` : ''})`;
+            inputEl.value = '';
+            pickLightningWord();
+            updateLightningHUD();
+            if (lrCurrentWord) speakWord(lrCurrentWord.word);
+          } else {
+            lrStreak = 0;
+            state.streak = 0;
+            state.lastDeltaPoints = 0;
+            saveState();
+            renderHUD();
+            playTone('wrong');
+            document.getElementById('lr-status-msg').textContent = 'Check spelling and try again!';
+            inputEl.select();
+          }
+        });
+      }
+
+      // Standings Modal with Top 2 / Top 3 Qualifier Highlight
+      function renderLeaderboard() {
+        const container = document.getElementById('lb-rows');
+        const filterEl = document.getElementById('lb-format-filter');
+        const filterVal = filterEl ? filterEl.value : 'ALL';
+        const highlightCutoff = state.topHighlightCount === 3 ? 3 : 2;
+
+        const filtered = state.competitors.filter((c) => {
+          if (filterVal === 'SOLO') return c.format === 'SOLO';
+          if (filterVal === 'PAIR') return c.format === 'PAIR';
+          return true;
+        });
+
+        const ranked = [...filtered].sort((a, b) => b.score - a.score);
+        const topBtn = document.getElementById('btn-lb-top3-toggle');
+        if (topBtn) {
+          topBtn.textContent = `Highlight: Top ${highlightCutoff}`;
+        }
+
+        if (!ranked.length) {
+          container.innerHTML = `
+            <div class="rounded-2xl bg-slate-50 border border-dashed border-slate-300 p-4 text-xs text-slate-500">
+              No entries match this filter yet.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = ranked
+          .map((item, idx) => {
+            const rankNum = idx + 1;
+            const isTopQualifier = rankNum <= highlightCutoff;
+            const medal = rankNum === 1 ? '🥇' : rankNum === 2 ? '🥈' : rankNum === 3 ? '🥉' : `#${rankNum}`;
+            const formatBadge = item.format === 'PAIR'
+              ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-100 text-sky-900">Buddy Pair</span>'
+              : '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-teal-100 text-teal-900">Solo</span>';
+
+            const cardStyle = isTopQualifier
+              ? 'bg-amber-50/80 border-amber-300'
+              : 'bg-slate-50 border-slate-200';
+
+            return `
+              <div class="rounded-2xl border ${cardStyle} p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="text-base font-extrabold w-8 text-center">${medal}</span>
+                  <div>
+                    <div class="text-sm font-extrabold text-slate-900 flex items-center gap-2 flex-wrap">
+                      <span>${escapeHtml(item.label)}</span>
+                      ${formatBadge}
+                      ${isTopQualifier ? `<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 font-extrabold">Top ${highlightCutoff} Qualifier</span>` : ''}
+                    </div>
+                    <div class="text-xs font-bold text-sky-800 tabular-nums">
+                      ${item.score} points • ID: <span class="font-mono">${escapeHtml(item.id)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  data-select-id="${escapeHtml(item.id)}"
+                  class="lb-select px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 transition self-start sm:self-auto"
+                >
+                  Set Active
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function setupLeaderboard() {
+        const modal = document.getElementById('leaderboard-modal');
+        document.getElementById('btn-open-leaderboard').addEventListener('click', () => {
+          renderLeaderboard();
+          modal.classList.remove('hidden');
+        });
+
+        document.getElementById('btn-close-leaderboard').addEventListener('click', () => {
+          modal.classList.add('hidden');
+        });
+
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+          }
+        });
+
+        document.getElementById('lb-format-filter').addEventListener('change', () => {
+          renderLeaderboard();
+        });
+
+        document.getElementById('btn-lb-top3-toggle').addEventListener('click', () => {
+          state.topHighlightCount = state.topHighlightCount === 2 ? 3 : 2;
+          saveState();
+          renderLeaderboard();
+        });
+
+        document.getElementById('lb-add-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('lb-new-entry-input');
+          const raw = input.value.trim();
+          if (!raw) return;
+
+          const isPairInput = raw.includes('&') || /^pair/i.test(raw) || raw.includes(':');
+          const format = isPairInput ? 'PAIR' : 'SOLO';
+          const cleanLabel = format === 'SOLO' ? `${raw} (Solo)` : raw;
+          const compId = normalizeCompetitorKey(raw) || `ENTRY-${Date.now()}`;
+
+          const existing = state.competitors.find((c) => c.id === compId);
+          if (existing) {
+            existing.label = cleanLabel;
+            existing.format = format;
+          } else {
+            state.competitors.push({
+              id: compId,
+              format,
+              label: cleanLabel,
+              playerName: raw,
+              score: 0
+            });
+          }
+
+          state.competitionFormat = format;
+          state.activeCompetitorId = compId;
+          state.lastDeltaPoints = 0;
+          input.value = '';
+          saveState();
+          renderHUD();
+          renderLeaderboard();
+          showToast(`Added "${cleanLabel}" to standings.`);
+        });
+
+        document.getElementById('lb-rows').addEventListener('click', (e) => {
+          const btn = e.target.closest('.lb-select');
+          if (!btn) return;
+          const compId = btn.getAttribute('data-select-id');
+          const target = state.competitors.find((c) => c.id === compId);
+          if (!target) return;
+
+          state.activeCompetitorId = target.id;
+          state.competitionFormat = target.format === 'PAIR' ? 'PAIR' : 'SOLO';
+          state.lastDeltaPoints = 0;
+          saveState();
+          renderHUD();
+          renderLeaderboard();
+          modal.classList.add('hidden');
+          showToast(`Now competing as ${target.label}.`);
+        });
+
+        renderLeaderboard();
+      }
+
+      // Copyable Code.gs Modal Setup
+      function setupScriptModal() {
+        const modal = document.getElementById('script-modal');
+        document.getElementById('btn-open-script-modal').addEventListener('click', () => {
+          modal.classList.remove('hidden');
+        });
+        document.getElementById('btn-close-script-modal').addEventListener('click', () => {
+          modal.classList.add('hidden');
+        });
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+
+        document.getElementById('btn-copy-codegs').addEventListener('click', () => {
+          const codeText = document.getElementById('codegs-snippet').textContent || '';
+          let copied = false;
+          try {
+            const helper = document.createElement('textarea');
+            helper.value = codeText;
+            helper.setAttribute('readonly', '');
+            helper.style.position = 'absolute';
+            helper.style.left = '-9999px';
+            document.body.appendChild(helper);
+            helper.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(helper);
+          } catch (_err) {
+            copied = false;
+          }
+
+          if (copied) {
+            showToast('Copied Code.gs to clipboard.');
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(codeText)
+              .then(() => showToast('Copied Code.gs to clipboard.'))
+              .catch(() => showToast('Select and copy Code.gs from the code block.'));
+          } else {
+            showToast('Select and copy Code.gs from the code block.');
+          }
+        });
+      }
+
+      // Global Controls & Initialization
+      document.getElementById('tab-spelling').addEventListener('click', () => setActiveMode('spelling'));
+      document.getElementById('tab-spontaneity').addEventListener('click', () => setActiveMode('spontaneity'));
+      document.getElementById('tab-lightning').addEventListener('click', () => setActiveMode('lightning'));
+
+      document.getElementById('select-active-competitor').addEventListener('change', (e) => {
+        state.activeCompetitorId = e.target.value;
+        const selected = getActiveCompetitor();
+        if (selected && (selected.format === 'SOLO' || selected.format === 'PAIR')) {
+          state.competitionFormat = selected.format;
+        }
+        state.lastDeltaPoints = 0;
+        saveState();
+        renderHUD();
+      });
+
+      document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        renderHUD();
+        if (state.soundEnabled) playTone('correct');
+      });
+
+      function performSessionReset() {
+        const preservedWebhook = state.webhookUrl;
+        const preservedFormat = state.competitionFormat;
+        const preservedTop = state.topHighlightCount;
+        const fresh = createDefaultState();
+
+        state.activeMode = fresh.activeMode;
+        state.competitionFormat = preservedFormat;
+        state.webhookUrl = preservedWebhook;
+        state.topHighlightCount = preservedTop;
+        state.soundEnabled = fresh.soundEnabled;
+        state.activeCompetitorId = fresh.activeCompetitorId;
+        state.lastDeltaPoints = 0;
+        state.streak = 0;
+        state.masteredIds = [];
+        state.competitors = fresh.competitors;
+        state.spontaneityEntries = [];
+        saveState();
+
+        clearInterval(lrTimerId);
+        lrActive = false;
+        lrTimeLeft = lrDuration;
+        lrRoundScore = 0;
+        lrCorrectCount = 0;
+        lrStreak = 0;
+        lrUsedWords = [];
+        document.getElementById('lr-summary-card').classList.add('hidden');
+        document.getElementById('lr-input').disabled = true;
+        document.getElementById('lr-btn-submit').disabled = true;
+        document.getElementById('lr-btn-skip').disabled = true;
+        document.getElementById('lr-btn-start').disabled = false;
+        updateLightningHUD();
+
+        renderHUD();
+        renderSpellingCard();
+        renderSpontaneityLog();
+        renderLeaderboard();
+        setActiveMode('spelling');
+        showToast('Session reset cleanly.');
+      }
+
+      const resetModal = document.getElementById('reset-confirm-modal');
+      document.getElementById('btn-reset-progress').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+      });
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+      });
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        performSessionReset();
+      });
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) resetModal.classList.add('hidden');
+      });
+
+      setupHostSyncDrawer();
+      setupCompetitionFormatControls();
+      renderHUD();
+      setupSpellingMode();
+      setupSpontaneityMode();
+      setupLightningMode();
+      setupLeaderboard();
+      setupScriptModal();
+      setActiveMode(state.activeMode || 'spelling');
+    })();
+  </script>
+</body>
+</html>
