@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Imagine English — English Buddies Vocabulary &amp; Spelling Challenge (Prep)</title>
+  <title>Imagine English — Module 1 Integrated Hub: Spelling Bee, Expressions &amp; English Club</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    /* Theme & visual tokens for Imagine English Zoom & preparation sessions */
     :root {
       --ie-navy: #0f294a;
       --ie-sky: #0284c7;
@@ -109,7 +108,7 @@
   </style>
 </head>
 <body class="flex flex-col min-h-screen antialiased selection:bg-sky-200 selection:text-slate-900">
-  <!-- Compact Top Navigation & Branding Header -->
+  <!-- Top Navigation & Branding Header -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
       <!-- Brand Identity + Logo -->
@@ -127,10 +126,10 @@
           <div class="min-w-0 leading-tight">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full">
-                Prep + Hints • Mod 1 • A1
+                Level 1 • Module 1: ME • Integrated Hub
               </span>
               <h1 class="text-xs sm:text-base font-extrabold text-slate-900 truncate">
-                English Buddies Vocabulary &amp; Spelling Challenge
+                Imagine English — English Buddies &amp; Club Arena
               </h1>
             </div>
             <p class="hidden sm:block text-[11px] text-slate-500 truncate mt-0.5">
@@ -176,29 +175,43 @@
         </div>
       </div>
 
-      <!-- Mode Switcher & Desktop Utility Buttons -->
+      <!-- Integrated 5-Stage Module 1 Switcher & Desktop Utility Buttons -->
       <div class="flex items-center justify-between lg:justify-end gap-1.5 sm:gap-2 flex-wrap">
-        <nav aria-label="Game Modes" class="w-full sm:w-auto flex items-center bg-slate-100 p-0.5 sm:p-1 rounded-xl border border-slate-200">
+        <nav aria-label="Module 1 Integrated Modes" class="w-full sm:w-auto flex items-center bg-slate-100 p-0.5 sm:p-1 rounded-xl border border-slate-200 overflow-x-auto">
           <button
             id="tab-spelling"
             type="button"
-            class="mode-tab flex-1 sm:flex-initial px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition"
+            class="mode-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition"
           >
-            Spelling &amp; Meaning
+            🐝 Spelling Bee
+          </button>
+          <button
+            id="tab-expressions"
+            type="button"
+            class="mode-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition"
+          >
+            💬 Lesson 6 Expressions
           </button>
           <button
             id="tab-spontaneity"
             type="button"
-            class="mode-tab flex-1 sm:flex-initial px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition"
+            class="mode-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition"
           >
-            20-Sentence Builder
+            ✍️ 20-Sentence Builder
+          </button>
+          <button
+            id="tab-club"
+            type="button"
+            class="mode-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition"
+          >
+            🎯 English Club Prep
           </button>
           <button
             id="tab-lightning"
             type="button"
-            class="mode-tab flex-1 sm:flex-initial px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition"
+            class="mode-tab whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition"
           >
-            Lightning (60s)
+            ⚡ Lightning (60s)
           </button>
         </nav>
 
@@ -254,13 +267,31 @@
 
   <!-- Main Workspace -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-5 space-y-3 sm:space-y-4">
+    <!-- MODULE 1 JOURNEY BAR -->
+    <section aria-label="Module 1 Pedagogical Journey" class="game-card rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div class="flex items-center gap-1.5 flex-wrap font-semibold text-slate-600">
+        <span class="font-extrabold text-slate-900 uppercase tracking-wider">Module 1 Journey:</span>
+        <span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-900 border border-sky-200">Lessons 1–5 (Me &amp; Routine)</span>
+        <span>→</span>
+        <button type="button" data-jump-mode="expressions" class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100 transition font-bold">
+          Lesson 6: Useful Expressions
+        </button>
+        <span>→</span>
+        <button type="button" data-jump-mode="club" class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-950 border border-amber-300 hover:bg-amber-100 transition font-bold">
+          🎯 Get Ready: Meet &amp; Talk + Music Spotlight
+        </button>
+      </div>
+      <span class="text-slate-500 font-medium">
+        Cycle: <strong>Listen → Notice → Practise → Interact → Speak</strong>
+      </span>
+    </section>
+
     <!-- PROMINENT COMPETITOR DISPLAY BADGE RIGHT NEXT TO POINTS EARNED -->
     <section
       aria-label="Active Competitor Badge and Points Earned"
       class="hero-identity-banner rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 text-white"
     >
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
-        <!-- Large Prominent Competitor Badge -->
         <div class="min-w-0 space-y-1.5">
           <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
             <span
@@ -326,7 +357,7 @@
               <span id="hud-streak" class="text-sm sm:text-base font-extrabold text-amber-300 tabular-nums">0</span>
             </div>
             <div class="rounded-xl sm:rounded-2xl bg-white/12 border border-white/15 px-3 py-1.5 flex items-center justify-between gap-3">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-sky-200">Done</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-sky-200">Words</span>
               <span id="hud-mastered" class="text-xs sm:text-sm font-extrabold text-emerald-300 tabular-nums">0/40</span>
             </div>
           </div>
@@ -460,7 +491,7 @@
       </form>
     </section>
 
-    <!-- COLLAPSIBLE HOST SYNC PANEL (COLLAPSED BY DEFAULT) -->
+    <!-- COLLAPSIBLE HOST SYNC PANEL -->
     <section
       id="host-sync-panel"
       aria-label="Host Google Apps Script Sync Settings"
@@ -472,7 +503,7 @@
             Host Sync Settings (Google Apps Script Web App)
           </h2>
           <p class="text-xs text-slate-600">
-            Posts <code class="font-mono text-sky-900">modeType</code>, <code class="font-mono text-sky-900">pairId</code>, <code class="font-mono text-sky-900">pairLabel</code>, <code class="font-mono text-sky-900">playerName</code>, <code class="font-mono text-sky-900">deltaPoints</code>, <code class="font-mono text-sky-900">cumulativeScore</code>, <code class="font-mono text-sky-900">streakOrWords</code>, and <code class="font-mono text-sky-900">status</code>.
+            Posts <code class="font-mono text-sky-900">modeType</code>, <code class="font-mono text-sky-900">pairId</code>, <code class="font-mono text-sky-900">pairLabel</code>, <code class="font-mono text-sky-900">playerName</code>, <code class="font-mono text-sky-900">moduleStage</code>, <code class="font-mono text-sky-900">deltaPoints</code>, <code class="font-mono text-sky-900">cumulativeScore</code>, and <code class="font-mono text-sky-900">status</code>.
           </p>
         </div>
         <button
@@ -509,34 +540,68 @@
       </div>
     </section>
 
-    <!-- MODE 1: BUDDY SPELLING & MEANING (PREPARATION HINTS + RECALL TEST TOGGLE) -->
+    <!-- STAGE 1: ENGLISH BUDDIES SPELLING BEE (40 OFFICIAL WORDS + PROTOCOL GUIDE) -->
     <section id="panel-spelling" class="game-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
         <div>
-          <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Buddy Spelling &amp; Meaning</h2>
+          <h2 class="text-base sm:text-xl font-extrabold text-slate-900">English Buddies Spelling Bee (Official 40 Words)</h2>
           <p class="text-xs sm:text-sm text-slate-600">
-            Listen to the word, use progressive hints in prep mode, spell it, and pick its meaning.
+            Listen to the word, spell it accurately, and confirm its Portuguese meaning. Top 2 Buddy Pairs advance!
           </p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
+          <button
+            id="sp-btn-protocol-toggle"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 transition"
+          >
+            📋 Official Spelling Tips
+          </button>
           <label for="spelling-level-filter" class="text-xs font-semibold text-slate-600">Level:</label>
           <select
             id="spelling-level-filter"
             class="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
           >
             <option value="ALL">All Levels (1–4 • 40 Words)</option>
-            <option value="1">Level 1: Foundations</option>
-            <option value="2">Level 2: Daily Routines</option>
-            <option value="3">Level 3: School &amp; Social</option>
-            <option value="4">Level 4: Expression &amp; Action</option>
+            <option value="1">Nível 1: Mais Fácil (01–10)</option>
+            <option value="2">Nível 2: Intermédio Inicial (11–20)</option>
+            <option value="3">Nível 3: Intermédio Avançado (21–30)</option>
+            <option value="4">Nível 4: Desafio Final (31–40)</option>
           </select>
+        </div>
+      </div>
+
+      <!-- Official English Buddies Spelling Protocol Drawer -->
+      <div id="sp-protocol-drawer" class="hidden rounded-2xl bg-sky-50/90 border border-sky-200 p-4 space-y-2.5 text-xs text-slate-800">
+        <div class="font-extrabold text-sky-950 uppercase tracking-wider">
+          🎙️ Dicas Rápidas para os English Buddies Soletrarem Bem
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="rounded-xl bg-white p-3 border border-sky-100">
+            <div class="font-extrabold text-slate-900 mb-1">1. Letras que mais confundem</div>
+            <p class="text-slate-700 leading-relaxed">
+              <strong>A</strong> (êi) • <strong>E</strong> (í) • <strong>I</strong> (ái) • <strong>G</strong> (djí) • <strong>J</strong> (djêi) • <strong>H</strong> (êitch) • <strong>K</strong> (kêi) • <strong>Q</strong> (kiú) • <strong>W</strong> (dâbliu) • <strong>Y</strong> (uái).
+            </p>
+          </div>
+          <div class="rounded-xl bg-white p-3 border border-sky-100">
+            <div class="font-extrabold text-slate-900 mb-1">2. Letras repetidas (Double)</div>
+            <p class="text-slate-700 leading-relaxed">
+              Em palavras como <em>book</em> ou <em>class</em>, podem dizer <strong>"double O"</strong> ou <strong>"double S"</strong> (ou soletrar uma a uma com calma).
+            </p>
+          </div>
+          <div class="rounded-xl bg-white p-3 border border-sky-100">
+            <div class="font-extrabold text-slate-900 mb-1">3. Passo a passo oficial</div>
+            <p class="text-slate-700 leading-relaxed">
+              Digam a palavra em voz alta → Soletrem letra por letra com clareza → Repitam a palavra no final.
+            </p>
+          </div>
         </div>
       </div>
 
       <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 text-white p-4 sm:p-6 space-y-4">
         <div class="flex items-center justify-between gap-2 text-xs text-sky-200 flex-wrap">
           <span id="sp-word-badge" class="font-bold uppercase tracking-wider bg-white/10 px-3 py-1 rounded-full">
-            Word #1 • Level 1
+            Word #01 • Nível 1
           </span>
           <span id="sp-progress-label" class="font-medium text-amber-200">
             Preparation Hints Available
@@ -578,7 +643,7 @@
           </div>
         </div>
 
-        <!-- Progressive Hints Drawer for Mode 1 -->
+        <!-- Progressive Hints Drawer -->
         <div id="sp-hints-panel" class="hidden rounded-xl bg-amber-400/15 border border-amber-300/40 p-3 space-y-1.5 text-xs">
           <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
             💡 Progressive Preparation Hints
@@ -608,7 +673,7 @@
 
         <div id="sp-meaning-box" class="hidden rounded-2xl bg-white/10 border border-white/15 p-3.5 space-y-2.5">
           <div class="text-xs sm:text-sm font-semibold text-amber-200">
-            Meaning Check: Which meaning matches <span id="sp-meaning-word" class="underline font-extrabold text-white"></span>?
+            Meaning Check (PT): Which meaning matches <span id="sp-meaning-word" class="underline font-extrabold text-white"></span>?
           </div>
           <div id="sp-meaning-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
         </div>
@@ -617,13 +682,75 @@
       <div id="sp-feedback" class="hidden rounded-2xl p-3.5 text-xs sm:text-sm font-semibold border"></div>
     </section>
 
-    <!-- MODE 2: 20-SENTENCE BUILDER -->
+    <!-- STAGE 2: LESSON 6 — USEFUL EXPRESSIONS & COMMUNICATION -->
+    <section id="panel-expressions" class="hidden game-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-800 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">
+            Module 1 • Lesson 6 Consolidation
+          </span>
+          <h2 class="text-base sm:text-xl font-extrabold text-slate-900 mt-1">Useful Expressions &amp; Communication</h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Listen to each expression, review its natural Mozambican Portuguese meaning, and test yourself in real conversation turns.
+          </p>
+        </div>
+        <button
+          id="exp-btn-new-challenge"
+          type="button"
+          class="btn-gold-ie px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shrink-0"
+        >
+          🎯 New Conversation Turn
+        </button>
+      </div>
+
+      <!-- Interactive Mini Conversation Challenge -->
+      <div class="rounded-2xl bg-gradient-to-br from-indigo-950 via-slate-900 to-sky-950 text-white p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+            Interactive Response Challenge (+Points)
+          </span>
+          <span id="exp-score-tag" class="text-xs text-sky-200 font-semibold">
+            Keep the personal conversation going!
+          </span>
+        </div>
+        <div id="exp-prompt-box" class="rounded-xl bg-white/10 border border-white/15 p-3.5 space-y-1">
+          <div class="text-[11px] uppercase tracking-wider text-sky-300 font-bold">Partner / Situation:</div>
+          <p id="exp-prompt-text" class="text-sm sm:text-base font-bold text-white"></p>
+          <p id="exp-prompt-pt" class="text-xs text-amber-200"></p>
+        </div>
+        <div id="exp-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <div id="exp-feedback" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
+      </div>
+
+      <!-- Mandatory 3-Column Reference Table (Syllabus Lesson 6) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-slate-900">Lesson 6 — Useful Expressions Reference Table</h3>
+          <span class="text-[11px] text-slate-500">Click 🔈 to hear natural rhythm &amp; intonation</span>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white text-[11px] uppercase tracking-wider">
+                <th class="py-2.5 px-3.5">Useful Expression</th>
+                <th class="py-2.5 px-3.5">Portuguese Meaning</th>
+                <th class="py-2.5 px-3.5">Example Sentence</th>
+                <th class="py-2.5 px-3 text-center">Audio</th>
+              </tr>
+            </thead>
+            <tbody id="exp-table-body" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: 20-SENTENCE BUILDER -->
     <section id="panel-spontaneity" class="hidden game-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
         <div>
           <h2 class="text-base sm:text-xl font-extrabold text-slate-900">20-Sentence Builder</h2>
           <p class="text-xs sm:text-sm text-slate-600">
-            Write spontaneous English sentences using at least <strong>20 distinct words</strong> from Module 1.
+            Write true personal sentences using at least <strong>20 distinct words</strong> from the official Module 1 list.
           </p>
         </div>
 
@@ -644,7 +771,7 @@
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-800">Target Vocabulary Prompt</span>
               <div id="sb-target-word" class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">—</div>
-              <div id="sb-target-meta" class="text-xs text-slate-600 font-medium mt-0.5">Click "New Prompt Word" to begin</div>
+              <div id="sb-target-meta" class="text-xs text-slate-600 font-medium mt-0.5">Click "New Word" to begin</div>
             </div>
             <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
               <button
@@ -668,12 +795,12 @@
 
           <form id="sb-form" class="space-y-2.5">
             <label for="sb-textarea" class="block text-[11px] font-bold uppercase tracking-wider text-slate-700">
-              Your Spontaneous English Sentence
+              Your Spontaneous English Sentence (About Your Real Life)
             </label>
             <textarea
               id="sb-textarea"
               rows="3"
-              placeholder="Write a clear, natural sentence using the target word..."
+              placeholder="Write a true, clear sentence about yourself using the target word..."
               class="w-full rounded-2xl border border-slate-300 bg-white p-3 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
             ></textarea>
             <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -706,13 +833,140 @@
       </div>
     </section>
 
-    <!-- MODE 3: LIGHTNING ROUND (60s) -->
+    <!-- STAGE 4: 🎯 GET READY FOR THE ENGLISH CLUB (MEET & TALK + MUSIC SPOTLIGHT) -->
+    <section id="panel-club" class="hidden game-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-full">
+            🎯 Get Ready for the English Club • Capstone: Meet &amp; Talk
+          </span>
+          <h2 class="text-base sm:text-xl font-extrabold text-slate-900 mt-1">Live Speaking Preparation Card</h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Prepare your real personal introduction (<strong>Meet &amp; Talk</strong>) and your 4-step <strong>Music Spotlight</strong> before the live club session.
+          </p>
+        </div>
+        <button
+          id="club-btn-copy-summary"
+          type="button"
+          class="btn-primary-ie px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shrink-0"
+        >
+          📋 Copy My Club Notes
+        </button>
+      </div>
+
+      <!-- Club Reaction Phrases Banner -->
+      <div class="rounded-2xl bg-amber-50 border border-amber-300 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="text-xs font-extrabold text-amber-950">
+          🗣️ Club Reaction Phrases (Use when listening to classmates!):
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+          <span class="px-2.5 py-1 rounded-full bg-white border border-amber-300 text-slate-900">"Me too!"</span>
+          <span class="px-2.5 py-1 rounded-full bg-white border border-amber-300 text-slate-900">"That’s a nice song!"</span>
+          <span class="px-2.5 py-1 rounded-full bg-white border border-amber-300 text-slate-900">"What about you?"</span>
+          <span class="px-2.5 py-1 rounded-full bg-white border border-amber-300 text-slate-900">"I don’t know this song—tell me more!"</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- 1. Meet & Talk — My Real Introduction Card -->
+        <form id="club-meet-form" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900">1. Meet &amp; Talk — My Real Introduction Card</h3>
+            <span class="text-[11px] font-bold text-sky-800">Use your real facts!</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div>
+              <label for="mt-name" class="block font-bold text-slate-700 mb-0.5">Greeting &amp; Name</label>
+              <input id="mt-name" type="text" placeholder="Hi everyone! My name is..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+            <div>
+              <label for="mt-origin" class="block font-bold text-slate-700 mb-0.5">Where I Am From &amp; Live</label>
+              <input id="mt-origin" type="text" placeholder="I'm from Mozambique, and I live in Maputo / Matola..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+            <div>
+              <label for="mt-age-school" class="block font-bold text-slate-700 mb-0.5">Age &amp; School</label>
+              <input id="mt-age-school" type="text" placeholder="I'm ... years old, and I study at..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+            <div>
+              <label for="mt-family" class="block font-bold text-slate-700 mb-0.5">My Family / Friends</label>
+              <input id="mt-family" type="text" placeholder="In my family, there are... / My best friend is..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+            <div>
+              <label for="mt-likes" class="block font-bold text-slate-700 mb-0.5">What I Like &amp; Follow-up Question</label>
+              <input id="mt-likes" type="text" placeholder="In my free time, I really like... What about you?" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button
+              id="mt-btn-listen"
+              type="button"
+              class="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 transition"
+            >
+              🔈 Hear My Intro
+            </button>
+            <button
+              type="submit"
+              class="btn-gold-ie px-4 py-2 rounded-xl text-xs font-extrabold"
+            >
+              Save Meet &amp; Talk (+Points)
+            </button>
+          </div>
+        </form>
+
+        <!-- 2. Music Spotlight — My Favourite Song (30–60 Seconds) -->
+        <form id="club-music-form" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900">2. Music Spotlight — My Favourite Song (30–60s)</h3>
+            <span class="text-[11px] font-bold text-indigo-800">4 Quick Steps</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div>
+              <label for="ms-song" class="block font-bold text-slate-700 mb-0.5">Step 1: Song &amp; Artist</label>
+              <input id="ms-song" type="text" placeholder="My song is '[Title]' by [Artist/Band]." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+            <div>
+              <label for="ms-why" class="block font-bold text-slate-700 mb-0.5">Step 2: Why I Like It</label>
+              <input id="ms-why" type="text" placeholder="I like it because it's upbeat / relaxing. I listen to it when..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+            <div>
+              <label for="ms-line" class="block font-bold text-slate-700 mb-0.5">Step 3: Word or Line I Like</label>
+              <input id="ms-line" type="text" placeholder="One English word or line I like is '...'." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+            <div>
+              <label for="ms-connection" class="block font-bold text-slate-700 mb-0.5">Step 4: My Connection to Me / Module 1</label>
+              <input id="ms-connection" type="text" placeholder="This connects to me / Module 1 because..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button
+              id="ms-btn-listen"
+              type="button"
+              class="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 transition"
+            >
+              🔈 Hear My Spotlight
+            </button>
+            <button
+              type="submit"
+              class="btn-gold-ie px-4 py-2 rounded-xl text-xs font-extrabold"
+            >
+              Save Music Spotlight (+Points)
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- STAGE 5: LIGHTNING ROUND (60s) -->
     <section id="panel-lightning" class="hidden game-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
         <div>
-          <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Lightning Round (60s Sprint)</h2>
+          <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Lightning Round (60s Tie-Breaker Sprint)</h2>
           <p class="text-xs sm:text-sm text-slate-600">
-            Spell as many Module 1 words as possible before the 60-second timer ends. Every 3-word streak adds a bonus!
+            Spell as many official Spelling Bee words as possible in 60 seconds. Every 3-word streak adds a +2 bonus!
           </p>
         </div>
         <button
@@ -826,7 +1080,7 @@
             🏆 Live Standings — Solo &amp; Buddy Pairs
           </h2>
           <p class="text-xs text-slate-500">
-            Ranked by points earned across Solo and Buddy Pair sessions.
+            Os 2 pares com melhor performance recebem prémios especiais no Clube de Inglês!
           </p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -887,7 +1141,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
         <div>
           <h2 id="script-modal-title" class="text-lg font-extrabold text-slate-900">
-            ☁️ Google Apps Script (Code.gs) — modeType &amp; cumulativeScore
+            ☁️ Google Apps Script (Code.gs) — Module 1 Integrated Sync
           </h2>
           <p class="text-xs text-slate-500">
             Paste into <strong>Extensions &gt; Apps Script</strong>, deploy as a Web App (Anyone), and paste the URL in <strong>Host Sync</strong>.
@@ -924,7 +1178,7 @@ function doPost(e) {
       : {};
 
     if (String(data.status || '').toUpperCase() === 'PING') {
-      return jsonResponse({ ok: true, message: 'Connected to Imagine English Live Sheet' });
+      return jsonResponse({ ok: true, message: 'Connected to Imagine English Module 1 Live Sheet' });
     }
 
     const ss = SpreadsheetApp.openById(SHEET_ID);
@@ -939,6 +1193,7 @@ function doPost(e) {
     const pairLabel = String(
       data.pairLabel || (modeType.toLowerCase() === 'solo' ? `${playerName} (Solo)` : pairId)
     ).trim();
+    const moduleStage = String(data.moduleStage || 'Module 1').trim();
     const mode = String(data.mode || 'Game').trim();
     const deltaPoints = Number(data.deltaPoints || 0);
     const streakOrWords = String(data.streakOrWords || '').trim();
@@ -949,7 +1204,7 @@ function doPost(e) {
 
     if (lastRow >= 2) {
       const ids = sheet.getRange(2, 2, lastRow - 1, 1).getValues().flat();
-      const deltas = sheet.getRange(2, 7, lastRow - 1, 1).getValues().flat();
+      const deltas = sheet.getRange(2, 8, lastRow - 1, 1).getValues().flat();
       for (let i = 0; i < ids.length; i++) {
         if (String(ids[i]).trim().toUpperCase() === pairId) {
           priorScore += Number(deltas[i] || 0);
@@ -968,6 +1223,7 @@ function doPost(e) {
       pairLabel,
       playerName,
       modeType,
+      moduleStage,
       mode,
       deltaPoints,
       cumulativeScore,
@@ -979,6 +1235,7 @@ function doPost(e) {
       ok: true,
       pairId: pairId,
       modeType: modeType,
+      moduleStage: moduleStage,
       cumulativeScore: cumulativeScore
     });
   } catch (err) {
@@ -991,7 +1248,7 @@ function doPost(e) {
 function doGet() {
   return jsonResponse({
     ok: true,
-    service: 'Imagine English Solo & Buddy Pair Live Scores'
+    service: 'Imagine English Module 1 Integrated Hub'
   });
 }
 
@@ -1016,7 +1273,7 @@ function jsonResponse(obj) {
         Reset Session Progress?
       </h2>
       <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-        This clears local points, streaks, completed word counts, and recorded sentences in this browser so you can start a fresh Solo or Buddy Pairs round. Your saved Webhook URL and branding remain intact.
+        This clears local points, streaks, completed word counts, recorded sentences, and Club prep notes in this browser. Your saved Webhook URL remains intact.
       </p>
       <div class="flex items-center justify-end gap-2.5 pt-2">
         <button
@@ -1041,7 +1298,7 @@ function jsonResponse(obj) {
   <footer class="bg-white border-t border-slate-200 py-3 px-3 sm:px-6 mt-auto">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-xs text-slate-600">
       <div>
-        <strong class="text-slate-900">Imagine English</strong> • Speak English — Level A1 — Teenagers (12–17)
+        <strong class="text-slate-900">Imagine English</strong> • Inglês para Vida Real — Nível 1 • Módulo 1: ME (Meet &amp; Talk)
       </div>
       <div>
         Designed by <strong class="text-slate-900">Anastâncio Ariel Macuácua</strong> • Imagine Skill Coaching &amp; Consulting
@@ -1053,51 +1310,114 @@ function jsonResponse(obj) {
     (function () {
       'use strict';
 
-      // All 40 Module 1 vocabulary words across Levels 1-4
+      // Lista Oficial de Palavras — Spelling Bee (English Buddies • Módulo 1 • Níveis 1–4)
       const VOCABULARY_LIST = [
-        { id: 1, word: 'hello', level: 1, meaning: 'A friendly greeting when meeting someone' },
-        { id: 2, word: 'friend', level: 1, meaning: 'Someone you like and spend time with' },
-        { id: 3, word: 'school', level: 1, meaning: 'A place where students learn with teachers' },
-        { id: 4, word: 'book', level: 1, meaning: 'Pages bound together with words or pictures to read' },
-        { id: 5, word: 'pencil', level: 1, meaning: 'A tool with graphite used for writing or drawing' },
-        { id: 6, word: 'teacher', level: 1, meaning: 'A person who helps students learn new skills' },
-        { id: 7, word: 'student', level: 1, meaning: 'A person who studies at school or in a class' },
-        { id: 8, word: 'name', level: 1, meaning: 'The word or words a person is called' },
-        { id: 9, word: 'water', level: 1, meaning: 'A clear liquid people drink every day' },
-        { id: 10, word: 'family', level: 1, meaning: 'Parents, children, and relatives close to you' },
-        { id: 11, word: 'morning', level: 2, meaning: 'The early part of the day before noon' },
-        { id: 12, word: 'breakfast', level: 2, meaning: 'The first meal of the day in the morning' },
-        { id: 13, word: 'homework', level: 2, meaning: 'School tasks assigned to do outside class' },
-        { id: 14, word: 'listen', level: 2, meaning: 'To pay attention and hear sounds carefully' },
-        { id: 15, word: 'speak', level: 2, meaning: 'To say words out loud in a language' },
-        { id: 16, word: 'write', level: 2, meaning: 'To form letters or words on paper or screen' },
-        { id: 17, word: 'read', level: 2, meaning: 'To look at written words and understand them' },
-        { id: 18, word: 'play', level: 2, meaning: 'To take part in a game, sport, or fun activity' },
-        { id: 19, word: 'sleep', level: 2, meaning: 'To rest with eyes closed at night' },
-        { id: 20, word: 'house', level: 2, meaning: 'A building where people live as a home' },
-        { id: 21, word: 'question', level: 3, meaning: 'Something asked to get information or an answer' },
-        { id: 22, word: 'answer', level: 3, meaning: 'A response or solution to a question' },
-        { id: 23, word: 'together', level: 3, meaning: 'With each other in the same place or activity' },
-        { id: 24, word: 'practice', level: 3, meaning: 'Repeating an activity to get better at it' },
-        { id: 25, word: 'favorite', level: 3, meaning: 'Liked the most above all others' },
-        { id: 26, word: 'weekend', level: 3, meaning: 'Saturday and Sunday when many rest or relax' },
-        { id: 27, word: 'music', level: 3, meaning: 'Vocal or instrumental sounds arranged harmoniously' },
-        { id: 28, word: 'movie', level: 3, meaning: 'A recorded story with moving images and sound' },
-        { id: 29, word: 'market', level: 3, meaning: 'A place where people buy and sell goods or food' },
-        { id: 30, word: 'travel', level: 3, meaning: 'To go from one place to another, often far away' },
-        { id: 31, word: 'confident', level: 4, meaning: 'Feeling sure of yourself and your abilities' },
-        { id: 32, word: 'curious', level: 4, meaning: 'Eager to know or learn new things' },
-        { id: 33, word: 'improve', level: 4, meaning: 'To become better or make something stronger' },
-        { id: 34, word: 'challenge', level: 4, meaning: 'A difficult task that tests effort and skill' },
-        { id: 35, word: 'remember', level: 4, meaning: 'To bring information back into your mind' },
-        { id: 36, word: 'understand', level: 4, meaning: 'To grasp the meaning or how something works' },
-        { id: 37, word: 'create', level: 4, meaning: 'To make or bring something new into existence' },
-        { id: 38, word: 'share', level: 4, meaning: 'To give part of something or use it with others' },
-        { id: 39, word: 'celebrate', level: 4, meaning: 'To mark a happy event or achievement' },
-        { id: 40, word: 'future', level: 4, meaning: 'The time that has not happened yet' }
+        // Nível 1 — Mais Fácil
+        { id: 1, word: 'hi', level: 1, levelLabel: 'Nível 1', meaning: 'olá' },
+        { id: 2, word: 'yes', level: 1, levelLabel: 'Nível 1', meaning: 'sim' },
+        { id: 3, word: 'name', level: 1, levelLabel: 'Nível 1', meaning: 'nome' },
+        { id: 4, word: 'book', level: 1, levelLabel: 'Nível 1', meaning: 'livro' },
+        { id: 5, word: 'pen', level: 1, levelLabel: 'Nível 1', meaning: 'caneta' },
+        { id: 6, word: 'bag', level: 1, levelLabel: 'Nível 1', meaning: 'mochila / mala' },
+        { id: 7, word: 'boy', level: 1, levelLabel: 'Nível 1', meaning: 'rapaz / menino' },
+        { id: 8, word: 'girl', level: 1, levelLabel: 'Nível 1', meaning: 'rapariga / menina' },
+        { id: 9, word: 'home', level: 1, levelLabel: 'Nível 1', meaning: 'casa' },
+        { id: 10, word: 'song', level: 1, levelLabel: 'Nível 1', meaning: 'música / canção' },
+
+        // Nível 2 — Intermédio Inicial
+        { id: 11, word: 'hello', level: 2, levelLabel: 'Nível 2', meaning: 'olá' },
+        { id: 12, word: 'class', level: 2, levelLabel: 'Nível 2', meaning: 'turma / aula' },
+        { id: 13, word: 'today', level: 2, levelLabel: 'Nível 2', meaning: 'hoje' },
+        { id: 14, word: 'friend', level: 2, levelLabel: 'Nível 2', meaning: 'amigo(a)' },
+        { id: 15, word: 'school', level: 2, levelLabel: 'Nível 2', meaning: 'escola' },
+        { id: 16, word: 'music', level: 2, levelLabel: 'Nível 2', meaning: 'música' },
+        { id: 17, word: 'study', level: 2, levelLabel: 'Nível 2', meaning: 'estudar' },
+        { id: 18, word: 'listen', level: 2, levelLabel: 'Nível 2', meaning: 'ouvir / escutar' },
+        { id: 19, word: 'speak', level: 2, levelLabel: 'Nível 2', meaning: 'falar' },
+        { id: 20, word: 'learn', level: 2, levelLabel: 'Nível 2', meaning: 'aprender' },
+
+        // Nível 3 — Intermédio Avançado
+        { id: 21, word: 'student', level: 3, levelLabel: 'Nível 3', meaning: 'estudante / aluno(a)' },
+        { id: 22, word: 'teacher', level: 3, levelLabel: 'Nível 3', meaning: 'professor(a)' },
+        { id: 23, word: 'english', level: 3, levelLabel: 'Nível 3', meaning: 'inglês' },
+        { id: 24, word: 'weekend', level: 3, levelLabel: 'Nível 3', meaning: 'fim de semana' },
+        { id: 25, word: 'hobby', level: 3, levelLabel: 'Nível 3', meaning: 'passatempo / hobby' },
+        { id: 26, word: 'favorite', level: 3, levelLabel: 'Nível 3', meaning: 'favorito(a)' },
+        { id: 27, word: 'question', level: 3, levelLabel: 'Nível 3', meaning: 'pergunta' },
+        { id: 28, word: 'answer', level: 3, levelLabel: 'Nível 3', meaning: 'resposta' },
+        { id: 29, word: 'message', level: 3, levelLabel: 'Nível 3', meaning: 'mensagem' },
+        { id: 30, word: 'practice', level: 3, levelLabel: 'Nível 3', meaning: 'praticar / prática' },
+
+        // Nível 4 — Desafio Final (Mais Difícil)
+        { id: 31, word: 'together', level: 4, levelLabel: 'Nível 4', meaning: 'juntos(as)' },
+        { id: 32, word: 'language', level: 4, levelLabel: 'Nível 4', meaning: 'idioma / língua' },
+        { id: 33, word: 'spelling', level: 4, levelLabel: 'Nível 4', meaning: 'soletração' },
+        { id: 34, word: 'conversation', level: 4, levelLabel: 'Nível 4', meaning: 'conversa' },
+        { id: 35, word: 'introduce', level: 4, levelLabel: 'Nível 4', meaning: 'apresentar' },
+        { id: 36, word: 'classroom', level: 4, levelLabel: 'Nível 4', meaning: 'sala de aula' },
+        { id: 37, word: 'understand', level: 4, levelLabel: 'Nível 4', meaning: 'compreender / entender' },
+        { id: 38, word: 'pronunciation', level: 4, levelLabel: 'Nível 4', meaning: 'pronúncia' },
+        { id: 39, word: 'schedule', level: 4, levelLabel: 'Nível 4', meaning: 'horário / programação' },
+        { id: 40, word: 'confidence', level: 4, levelLabel: 'Nível 4', meaning: 'confiança' }
       ];
 
-      const STORAGE_KEY = 'imagine_english_buddies_prep_v6';
+      // Lesson 6 — Mandatory 3-Column Useful Expressions Reference Table (Module 1)
+      const LESSON6_EXPRESSIONS = [
+        {
+          expression: 'Nice to meet you.',
+          portuguese: 'Prazer em conhecer-te.',
+          example: 'Nice to meet you!',
+          situation: 'Acabaste de conhecer um novo colega no English Club e queres ser simpático(a).'
+        },
+        {
+          expression: 'What about you?',
+          portuguese: 'E tu? / E você?',
+          example: 'I’m from Maputo. What about you?',
+          situation: 'Disseste de onde és ("I’m from Maputo") e queres devolver a pergunta ao teu par.'
+        },
+        {
+          expression: 'Really?',
+          portuguese: 'A sério?',
+          example: 'Really? That’s interesting!',
+          situation: 'O teu colega contou-te algo surpreendente e queres mostrar interesse.'
+        },
+        {
+          expression: 'Me too.',
+          portuguese: 'Eu também.',
+          example: 'I like music. — Me too.',
+          situation: 'O teu colega disse "I like music" e tu partilhas exatamente o mesmo gosto.'
+        },
+        {
+          expression: 'That’s nice.',
+          portuguese: 'Que bom! / Isso é bom.',
+          example: 'That’s nice. I’m happy for you.',
+          situation: 'O teu par partilhou uma boa novidade sobre a família ou escola.'
+        },
+        {
+          expression: 'Tell me about…',
+          portuguese: 'Fala-me sobre…',
+          example: 'Tell me about your family.',
+          situation: 'Queres pedir ao teu colega para falar um pouco mais sobre a família ou passatempos.'
+        },
+        {
+          expression: 'How about you?',
+          portuguese: 'E tu? / E você?',
+          example: 'I like football. How about you?',
+          situation: 'Falaste do teu desporto favorito e queres saber a preferência da outra pessoa.'
+        },
+        {
+          expression: 'See you later.',
+          portuguese: 'Até logo.',
+          example: 'See you later!',
+          situation: 'A sessão do clube terminou e vais despedir-te de forma amigável.'
+        }
+      ];
+
+      const STORAGE_KEY = 'imagine_english_mod1_integrated_v1';
+
+      function formatWordCode(id) {
+        return String(id).padStart(2, '0');
+      }
 
       function estimateSyllables(word) {
         const clean = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
@@ -1137,7 +1457,18 @@ function jsonResponse(obj) {
             { id: 'PAIR-01', format: 'PAIR', label: 'Leo & Ana', playerName: 'Leo', score: 0 },
             { id: 'PAIR-02', format: 'PAIR', label: 'Sam & Bia', playerName: 'Sam', score: 0 }
           ],
-          spontaneityEntries: []
+          spontaneityEntries: [],
+          clubNotes: {
+            mtName: '',
+            mtOrigin: '',
+            mtAgeSchool: '',
+            mtFamily: '',
+            mtLikes: '',
+            msSong: '',
+            msWhy: '',
+            msLine: '',
+            msConnection: ''
+          }
         };
       }
 
@@ -1165,7 +1496,8 @@ function jsonResponse(obj) {
             activeCompetitorId: activeId,
             competitors: list,
             masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
-            spontaneityEntries: Array.isArray(parsed.spontaneityEntries) ? parsed.spontaneityEntries : []
+            spontaneityEntries: Array.isArray(parsed.spontaneityEntries) ? parsed.spontaneityEntries : [],
+            clubNotes: { ...def.clubNotes, ...(parsed.clubNotes || {}) }
           };
         } catch (_err) {
           return createDefaultState();
@@ -1177,9 +1509,7 @@ function jsonResponse(obj) {
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (_err) {
-          // Ignore storage quota errors
-        }
+        } catch (_err) {}
       }
 
       function escapeHtml(str) {
@@ -1202,24 +1532,36 @@ function jsonResponse(obj) {
         }, 3000);
       }
 
-      // Google Apps Script Web App sync helper including modeType and cumulativeScore
+      function getModuleStageLabel(modeKey) {
+        const map = {
+          spelling: 'Spelling Bee (Official 40)',
+          expressions: 'Lesson 6: Useful Expressions',
+          spontaneity: '20-Sentence Builder',
+          club: 'Get Ready: English Club (Meet & Talk)',
+          lightning: 'Lightning Round (60s)'
+        };
+        return map[modeKey] || 'Module 1';
+      }
+
       function sendWebhookEvent(eventPayload) {
         const url = String(state.webhookUrl || '').trim();
         if (!url) return;
 
         const isPair = (eventPayload.competitionFormat || state.competitionFormat) === 'PAIR';
         const modeType = eventPayload.modeType || (isPair ? 'Buddy Pair' : 'Solo');
+        const modeKey = eventPayload.mode || state.activeMode;
 
         const body = JSON.stringify({
           timestamp: new Date().toISOString(),
           competitionFormat: isPair ? 'PAIR' : 'SOLO',
           modeType,
+          moduleStage: eventPayload.moduleStage || getModuleStageLabel(modeKey),
           pairId: eventPayload.competitorId,
           pairLabel: eventPayload.competitorLabel,
           competitorId: eventPayload.competitorId,
           competitorLabel: eventPayload.competitorLabel,
           playerName: eventPayload.playerName || eventPayload.competitorLabel,
-          mode: eventPayload.mode || state.activeMode,
+          mode: modeKey,
           deltaPoints: Number(eventPayload.deltaPoints || 0),
           cumulativeScore: typeof eventPayload.cumulativeScore === 'number'
             ? eventPayload.cumulativeScore
@@ -1281,6 +1623,7 @@ function jsonResponse(obj) {
           sendWebhookEvent({
             competitionFormat: isPair ? 'PAIR' : 'SOLO',
             modeType: isPair ? 'Buddy Pair' : 'Solo',
+            moduleStage: 'Host Sync Test',
             competitorId: active ? active.id : 'HOST-TEST',
             competitorLabel: active ? active.label : 'Host Test',
             playerName: active ? active.playerName : 'Host',
@@ -1294,7 +1637,6 @@ function jsonResponse(obj) {
         });
       }
 
-      // Synthesized Web Audio feedback (no external audio URLs)
       let audioCtx = null;
       function playTone(type) {
         if (!state.soundEnabled) return;
@@ -1343,20 +1685,20 @@ function jsonResponse(obj) {
         } catch (_err) {}
       }
 
-      function speakWord(word) {
-        if (!word) return;
+      function speakText(text) {
+        if (!text) return;
         try {
           if ('speechSynthesis' in window) {
             window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(word);
+            const utter = new SpeechSynthesisUtterance(text);
             utter.lang = 'en-US';
             utter.rate = 0.92;
             window.speechSynthesis.speak(utter);
           } else {
-            showToast(`Target word: "${word.toUpperCase()}"`);
+            showToast(`Audio: "${text}"`);
           }
         } catch (_err) {
-          showToast(`Target word: "${word.toUpperCase()}"`);
+          showToast(`Audio: "${text}"`);
         }
       }
 
@@ -1378,14 +1720,16 @@ function jsonResponse(obj) {
         renderLeaderboard();
 
         const isPair = (comp.format || state.competitionFormat) === 'PAIR';
+        const modeKey = (meta && meta.mode) || state.activeMode;
         if (delta !== 0 || (meta && meta.forceSync)) {
           sendWebhookEvent({
             competitionFormat: isPair ? 'PAIR' : 'SOLO',
             modeType: isPair ? 'Buddy Pair' : 'Solo',
+            moduleStage: (meta && meta.moduleStage) || getModuleStageLabel(modeKey),
             competitorId: comp.id,
             competitorLabel: comp.label,
             playerName: comp.playerName || comp.label,
-            mode: (meta && meta.mode) || state.activeMode,
+            mode: modeKey,
             deltaPoints: delta,
             cumulativeScore: comp.score,
             streakOrWords: (meta && meta.streakOrWords) || `Streak: ${state.streak}`,
@@ -1401,7 +1745,6 @@ function jsonResponse(obj) {
         }
       }
 
-      // Prominent Competitor Display Badge live update
       function renderProminentIdentityBanner() {
         const active = getActiveCompetitor();
         const isPair = state.competitionFormat === 'PAIR';
@@ -1636,6 +1979,7 @@ function jsonResponse(obj) {
           sendWebhookEvent({
             competitionFormat: 'SOLO',
             modeType: 'Solo',
+            moduleStage: 'Competitor Registration',
             competitorId: compId,
             competitorLabel: label,
             playerName: studentName,
@@ -1698,6 +2042,7 @@ function jsonResponse(obj) {
           sendWebhookEvent({
             competitionFormat: 'PAIR',
             modeType: 'Buddy Pair',
+            moduleStage: 'Buddy Pair Registration',
             competitorId: pairId,
             competitorLabel: pairLabel,
             playerName,
@@ -1718,12 +2063,16 @@ function jsonResponse(obj) {
 
         const tabs = {
           spelling: document.getElementById('tab-spelling'),
+          expressions: document.getElementById('tab-expressions'),
           spontaneity: document.getElementById('tab-spontaneity'),
+          club: document.getElementById('tab-club'),
           lightning: document.getElementById('tab-lightning')
         };
         const panels = {
           spelling: document.getElementById('panel-spelling'),
+          expressions: document.getElementById('panel-expressions'),
           spontaneity: document.getElementById('panel-spontaneity'),
+          club: document.getElementById('panel-club'),
           lightning: document.getElementById('panel-lightning')
         };
 
@@ -1736,11 +2085,11 @@ function jsonResponse(obj) {
         });
       }
 
-      // Mode 1: Buddy Spelling & Meaning (with 3-step progressive hints)
+      // Stage 1: Spelling Bee Mode
       let spPool = [...VOCABULARY_LIST];
       let spCurrent = null;
       let spSpellingPassed = false;
-      let spHintStep = 0; // 0: none, 1: first letter + syllables, 2: meaning clue, 3: reveal one letter
+      let spHintStep = 0;
       let spRevealedIndices = [];
 
       function getFilteredSpellingPool() {
@@ -1773,7 +2122,7 @@ function jsonResponse(obj) {
           lines.push(`1. Starts with "${spCurrent.word.charAt(0).toUpperCase()}" • ${spCurrent.word.length} letters • ~${syls} syllable${syls > 1 ? 's' : ''}`);
         }
         if (spHintStep >= 2) {
-          lines.push(`2. Meaning clue: ${spCurrent.meaning}`);
+          lines.push(`2. Significado (PT): ${spCurrent.meaning}`);
         }
         if (spHintStep >= 3) {
           const revealedChars = spRevealedIndices
@@ -1803,7 +2152,7 @@ function jsonResponse(obj) {
 
       function renderSpellingCard() {
         if (!spCurrent) return;
-        document.getElementById('sp-word-badge').textContent = `Word #${spCurrent.id} • Level ${spCurrent.level}`;
+        document.getElementById('sp-word-badge').textContent = `Word #${formatWordCode(spCurrent.id)} • ${spCurrent.levelLabel}`;
         document.getElementById('sp-masked-display').textContent = buildWordPattern(spCurrent.word, spRevealedIndices);
         document.getElementById('sp-input').value = '';
         document.getElementById('sp-meaning-box').classList.add('hidden');
@@ -1814,7 +2163,7 @@ function jsonResponse(obj) {
 
       function buildMeaningOptions(correctItem) {
         const distractors = VOCABULARY_LIST
-          .filter((item) => item.id !== correctItem.id)
+          .filter((item) => item.id !== correctItem.id && item.meaning !== correctItem.meaning)
           .sort(() => Math.random() - 0.5)
           .slice(0, 3);
         return [correctItem, ...distractors].sort(() => Math.random() - 0.5);
@@ -1836,16 +2185,17 @@ function jsonResponse(obj) {
           btn.textContent = opt.meaning;
           btn.addEventListener('click', () => {
             const fb = document.getElementById('sp-feedback');
-            if (opt.id === item.id) {
+            if (opt.meaning === item.meaning) {
               const bonus = getAwardPoints();
               addPoints(bonus, {
                 mode: 'SpellingMeaning',
+                moduleStage: 'Spelling Bee (Meaning)',
                 streakOrWords: `Streak: ${state.streak} | Word: ${item.word}`,
                 status: 'MeaningVerified'
               });
               playTone('bonus');
               fb.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-950 border border-emerald-200';
-              fb.innerHTML = `🌟 Meaning verified! <strong>${escapeHtml(item.word)}</strong>: ${escapeHtml(item.meaning)} (+${bonus} bonus pts)`;
+              fb.innerHTML = `🌟 Meaning verified! <strong>${escapeHtml(item.word)}</strong> = <strong>${escapeHtml(item.meaning)}</strong> (+${bonus} bonus pts)`;
               fb.classList.remove('hidden');
               box.classList.add('hidden');
             } else {
@@ -1862,12 +2212,16 @@ function jsonResponse(obj) {
       }
 
       function setupSpellingMode() {
+        document.getElementById('sp-btn-protocol-toggle').addEventListener('click', () => {
+          document.getElementById('sp-protocol-drawer').classList.toggle('hidden');
+        });
+
         document.getElementById('spelling-level-filter').addEventListener('change', () => {
           pickNextSpellingWord();
         });
 
         document.getElementById('sp-btn-pronounce').addEventListener('click', () => {
-          if (spCurrent) speakWord(spCurrent.word);
+          if (spCurrent) speakText(spCurrent.word);
         });
 
         document.getElementById('sp-btn-hint').addEventListener('click', () => {
@@ -1915,6 +2269,7 @@ function jsonResponse(obj) {
             markWordMastered(spCurrent.id);
             addPoints(earned, {
               mode: 'Spelling',
+              moduleStage: 'Spelling Bee (Official 40)',
               streakOrWords: `Streak: ${state.streak} | Word: ${spCurrent.word}`,
               status: 'CorrectSpelling'
             });
@@ -1941,6 +2296,7 @@ function jsonResponse(obj) {
             sendWebhookEvent({
               competitionFormat: isPair ? 'PAIR' : 'SOLO',
               modeType: isPair ? 'Buddy Pair' : 'Solo',
+              moduleStage: 'Spelling Bee (Official 40)',
               competitorId: active ? active.id : 'UNKNOWN',
               competitorLabel: active ? active.label : 'Unknown',
               playerName: active ? active.playerName : 'Player',
@@ -1960,7 +2316,102 @@ function jsonResponse(obj) {
         pickNextSpellingWord();
       }
 
-      // Mode 2: 20-Sentence Builder
+      // Stage 2: Lesson 6 — Useful Expressions & Communication
+      let expCurrent = null;
+      let expSolved = false;
+
+      function renderExpressionsTable() {
+        const tbody = document.getElementById('exp-table-body');
+        tbody.innerHTML = LESSON6_EXPRESSIONS.map((item, idx) => `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-2.5 px-3.5 font-extrabold text-slate-900">${escapeHtml(item.expression)}</td>
+            <td class="py-2.5 px-3.5 font-medium text-sky-900">${escapeHtml(item.portuguese)}</td>
+            <td class="py-2.5 px-3.5 text-slate-700 italic">"${escapeHtml(item.example)}"</td>
+            <td class="py-2.5 px-3 text-center">
+              <button
+                type="button"
+                data-exp-idx="${idx}"
+                class="exp-speak-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 transition"
+                title="Listen"
+              >
+                🔈
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function pickExpressionChallenge() {
+        const candidates = expCurrent
+          ? LESSON6_EXPRESSIONS.filter((e) => e.expression !== expCurrent.expression)
+          : LESSON6_EXPRESSIONS;
+        expCurrent = candidates[Math.floor(Math.random() * candidates.length)];
+        expSolved = false;
+
+        document.getElementById('exp-prompt-text').textContent = expCurrent.situation;
+        document.getElementById('exp-prompt-pt').textContent = `Objetivo em Português: "${expCurrent.portuguese}"`;
+        const fb = document.getElementById('exp-feedback');
+        fb.classList.add('hidden');
+
+        const distractors = LESSON6_EXPRESSIONS
+          .filter((e) => e.expression !== expCurrent.expression)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const options = [expCurrent, ...distractors].sort(() => Math.random() - 0.5);
+
+        const optContainer = document.getElementById('exp-options');
+        optContainer.innerHTML = '';
+
+        options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'text-left rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white transition';
+          btn.textContent = opt.expression;
+          btn.addEventListener('click', () => {
+            if (opt.expression === expCurrent.expression) {
+              speakText(opt.example);
+              fb.className = 'rounded-xl p-3 text-xs font-semibold bg-emerald-500/20 border border-emerald-300/40 text-emerald-100';
+              if (!expSolved) {
+                expSolved = true;
+                const pts = getAwardPoints();
+                state.streak += 1;
+                addPoints(pts, {
+                  mode: 'Lesson6Expressions',
+                  moduleStage: 'Lesson 6: Useful Expressions',
+                  streakOrWords: `Streak: ${state.streak} | Expr: ${opt.expression}`,
+                  status: 'ExpressionMastered'
+                });
+                playTone('correct');
+                fb.innerHTML = `✅ Excelente! <strong>"${escapeHtml(opt.expression)}"</strong> (${escapeHtml(opt.portuguese)}) — Ex.: <em>"${escapeHtml(opt.example)}"</em> (+${pts} pts)`;
+              } else {
+                fb.innerHTML = `✅ Já pontuaste nesta rodada! Clica em <strong>New Conversation Turn</strong> para continuar.`;
+              }
+              fb.classList.remove('hidden');
+            } else {
+              playTone('wrong');
+              fb.className = 'rounded-xl p-3 text-xs font-semibold bg-rose-500/20 border border-rose-300/40 text-rose-100';
+              fb.innerHTML = `❌ Essa expressão significa <em>"${escapeHtml(opt.portuguese)}"</em>. Tenta outra opção acima!`;
+              fb.classList.remove('hidden');
+            }
+          });
+          optContainer.appendChild(btn);
+        });
+      }
+
+      function setupExpressionsMode() {
+        renderExpressionsTable();
+        document.getElementById('exp-table-body').addEventListener('click', (e) => {
+          const btn = e.target.closest('.exp-speak-btn');
+          if (!btn) return;
+          const idx = Number(btn.getAttribute('data-exp-idx'));
+          const item = LESSON6_EXPRESSIONS[idx];
+          if (item) speakText(item.example);
+        });
+        document.getElementById('exp-btn-new-challenge').addEventListener('click', pickExpressionChallenge);
+        pickExpressionChallenge();
+      }
+
+      // Stage 3: 20-Sentence Builder
       let sbCurrentWord = null;
 
       function pickSpontaneityWord() {
@@ -1970,7 +2421,7 @@ function jsonResponse(obj) {
         sbCurrentWord = pool[Math.floor(Math.random() * pool.length)];
 
         document.getElementById('sb-target-word').textContent = sbCurrentWord.word.toUpperCase();
-        document.getElementById('sb-target-meta').textContent = `Level ${sbCurrentWord.level} • Module 1 Word #${sbCurrentWord.id}`;
+        document.getElementById('sb-target-meta').textContent = `${sbCurrentWord.levelLabel} • Official Word #${formatWordCode(sbCurrentWord.id)}`;
         const hintBox = document.getElementById('sb-hint-box');
         if (hintBox) hintBox.classList.add('hidden');
         updateSpontaneityChecker();
@@ -1990,7 +2441,7 @@ function jsonResponse(obj) {
 
         if (!text) {
           checker.className = 'text-xs font-semibold text-slate-500';
-          checker.textContent = `Use "${sbCurrentWord.word}" in a complete sentence.`;
+          checker.textContent = `Use "${sbCurrentWord.word}" in a true personal sentence.`;
           return;
         }
 
@@ -2048,7 +2499,7 @@ function jsonResponse(obj) {
           if (!sbCurrentWord || !state.hintsEnabled) return;
           const hintBox = document.getElementById('sb-hint-box');
           if (!hintBox) return;
-          hintBox.textContent = `💡 Meaning Hint (${sbCurrentWord.word}): ${sbCurrentWord.meaning}`;
+          hintBox.textContent = `💡 Significado (${sbCurrentWord.word}): ${sbCurrentWord.meaning}`;
           hintBox.classList.remove('hidden');
         });
 
@@ -2091,6 +2542,7 @@ function jsonResponse(obj) {
           markWordMastered(sbCurrentWord.id);
           addPoints(pts, {
             mode: 'Spontaneity20',
+            moduleStage: '20-Sentence Builder',
             streakOrWords: `${uniqueCount}/20 words | Streak: ${state.streak}`,
             status: 'SentenceSaved'
           });
@@ -2106,7 +2558,146 @@ function jsonResponse(obj) {
         renderSpontaneityLog();
       }
 
-      // Mode 3: Lightning Round (60s)
+      // Stage 4: 🎯 Get Ready for the English Club (Meet & Talk + Music Spotlight)
+      function setupClubPrepMode() {
+        const fields = {
+          mtName: document.getElementById('mt-name'),
+          mtOrigin: document.getElementById('mt-origin'),
+          mtAgeSchool: document.getElementById('mt-age-school'),
+          mtFamily: document.getElementById('mt-family'),
+          mtLikes: document.getElementById('mt-likes'),
+          msSong: document.getElementById('ms-song'),
+          msWhy: document.getElementById('ms-why'),
+          msLine: document.getElementById('ms-line'),
+          msConnection: document.getElementById('ms-connection')
+        };
+
+        Object.keys(fields).forEach((k) => {
+          if (fields[k]) {
+            fields[k].value = state.clubNotes[k] || '';
+            fields[k].addEventListener('input', () => {
+              state.clubNotes[k] = fields[k].value;
+              saveState();
+            });
+          }
+        });
+
+        document.getElementById('mt-btn-listen').addEventListener('click', () => {
+          const fullIntro = [
+            fields.mtName.value.trim(),
+            fields.mtOrigin.value.trim(),
+            fields.mtAgeSchool.value.trim(),
+            fields.mtFamily.value.trim(),
+            fields.mtLikes.value.trim()
+          ].filter(Boolean).join(' ');
+          if (!fullIntro) {
+            showToast('Fill in at least one line of your Meet & Talk card first.');
+            return;
+          }
+          speakText(fullIntro);
+        });
+
+        document.getElementById('ms-btn-listen').addEventListener('click', () => {
+          const fullSpotlight = [
+            fields.msSong.value.trim(),
+            fields.msWhy.value.trim(),
+            fields.msLine.value.trim(),
+            fields.msConnection.value.trim()
+          ].filter(Boolean).join(' ');
+          if (!fullSpotlight) {
+            showToast('Fill in at least one step of your Music Spotlight first.');
+            return;
+          }
+          speakText(fullSpotlight);
+        });
+
+        document.getElementById('club-meet-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const filled = [fields.mtName, fields.mtOrigin, fields.mtAgeSchool, fields.mtFamily, fields.mtLikes]
+            .filter((el) => el.value.trim().length > 0).length;
+          if (filled < 3) {
+            showToast('Complete at least 3 fields of your Meet & Talk card to earn points.');
+            return;
+          }
+          const pts = getAwardPoints();
+          state.streak += 1;
+          addPoints(pts, {
+            mode: 'MeetAndTalkPrep',
+            moduleStage: 'Get Ready: Meet & Talk',
+            streakOrWords: `Meet & Talk Card (${filled}/5 fields)`,
+            status: 'ClubCardSaved'
+          });
+          playTone('bonus');
+          showToast(`Meet & Talk card saved (+${pts} pts)! Ready for the English Club!`);
+        });
+
+        document.getElementById('club-music-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const filled = [fields.msSong, fields.msWhy, fields.msLine, fields.msConnection]
+            .filter((el) => el.value.trim().length > 0).length;
+          if (filled < 3) {
+            showToast('Complete at least 3 steps of your Music Spotlight to earn points.');
+            return;
+          }
+          const pts = getAwardPoints();
+          state.streak += 1;
+          addPoints(pts, {
+            mode: 'MusicSpotlightPrep',
+            moduleStage: 'Get Ready: Music Spotlight',
+            streakOrWords: `Music Spotlight (${filled}/4 steps)`,
+            status: 'SpotlightSaved'
+          });
+          playTone('bonus');
+          showToast(`Music Spotlight saved (+${pts} pts)! Ready to share your song!`);
+        });
+
+        document.getElementById('club-btn-copy-summary').addEventListener('click', () => {
+          const active = getActiveCompetitor();
+          const summary = [
+            `IMAGINE ENGLISH — MODULE 1 ENGLISH CLUB PREP (${active ? active.label : 'Student'})`,
+            '',
+            '1. MEET & TALK — MY INTRODUCTION CARD:',
+            `- ${fields.mtName.value.trim() || '(Name)'}`,
+            `- ${fields.mtOrigin.value.trim() || '(Origin & City)'}`,
+            `- ${fields.mtAgeSchool.value.trim() || '(Age & School)'}`,
+            `- ${fields.mtFamily.value.trim() || '(Family & Friends)'}`,
+            `- ${fields.mtLikes.value.trim() || '(Likes & Question)'}`,
+            '',
+            '2. MUSIC SPOTLIGHT (30–60s):',
+            `- Step 1 (Song & Artist): ${fields.msSong.value.trim() || ''}`,
+            `- Step 2 (Why I Like It): ${fields.msWhy.value.trim() || ''}`,
+            `- Step 3 (Word or Line): ${fields.msLine.value.trim() || ''}`,
+            `- Step 4 (My Connection): ${fields.msConnection.value.trim() || ''}`
+          ].join('\n');
+
+          let copied = false;
+          try {
+            const helper = document.createElement('textarea');
+            helper.value = summary;
+            helper.setAttribute('readonly', '');
+            helper.style.position = 'absolute';
+            helper.style.left = '-9999px';
+            document.body.appendChild(helper);
+            helper.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(helper);
+          } catch (_err) {
+            copied = false;
+          }
+
+          if (copied) {
+            showToast('Copied Meet & Talk + Music Spotlight notes!');
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summary)
+              .then(() => showToast('Copied Meet & Talk + Music Spotlight notes!'))
+              .catch(() => showToast('Notes ready in your browser!'));
+          } else {
+            showToast('Notes saved locally in your browser!');
+          }
+        });
+      }
+
+      // Stage 5: Lightning Round (60s)
       const lrDuration = 60;
       let lrTimeLeft = lrDuration;
       let lrTimerId = null;
@@ -2157,6 +2748,7 @@ function jsonResponse(obj) {
         sendWebhookEvent({
           competitionFormat: isPair ? 'PAIR' : 'SOLO',
           modeType: isPair ? 'Buddy Pair' : 'Solo',
+          moduleStage: 'Lightning Round (60s)',
           competitorId: active ? active.id : 'UNKNOWN',
           competitorLabel: active ? active.label : 'Unknown',
           playerName: active ? active.playerName : 'Player',
@@ -2203,7 +2795,7 @@ function jsonResponse(obj) {
         pickLightningWord();
         updateLightningHUD();
         inputEl.focus();
-        if (lrCurrentWord) speakWord(lrCurrentWord.word);
+        if (lrCurrentWord) speakText(lrCurrentWord.word);
 
         lrTimerId = setInterval(() => {
           lrTimeLeft -= 1;
@@ -2227,13 +2819,13 @@ function jsonResponse(obj) {
           if (lrHintStage === 1) {
             banner.textContent = `💡 Starts with "${lrCurrentWord.word.charAt(0).toUpperCase()}" (${lrCurrentWord.word.length} letters)`;
           } else {
-            banner.textContent = `💡 Starts with "${lrCurrentWord.word.charAt(0).toUpperCase()}" • Clue: ${lrCurrentWord.meaning}`;
+            banner.textContent = `💡 Starts with "${lrCurrentWord.word.charAt(0).toUpperCase()}" • PT: ${lrCurrentWord.meaning}`;
           }
           banner.classList.remove('hidden');
         });
 
         document.getElementById('lr-btn-audio').addEventListener('click', () => {
-          if (lrCurrentWord) speakWord(lrCurrentWord.word);
+          if (lrCurrentWord) speakText(lrCurrentWord.word);
         });
 
         document.getElementById('lr-btn-skip').addEventListener('click', () => {
@@ -2248,6 +2840,7 @@ function jsonResponse(obj) {
           sendWebhookEvent({
             competitionFormat: isPair ? 'PAIR' : 'SOLO',
             modeType: isPair ? 'Buddy Pair' : 'Solo',
+            moduleStage: 'Lightning Round (60s)',
             competitorId: active ? active.id : 'UNKNOWN',
             competitorLabel: active ? active.label : 'Unknown',
             playerName: active ? active.playerName : 'Player',
@@ -2262,7 +2855,7 @@ function jsonResponse(obj) {
           document.getElementById('lr-input').focus();
           pickLightningWord();
           updateLightningHUD();
-          if (lrCurrentWord) speakWord(lrCurrentWord.word);
+          if (lrCurrentWord) speakText(lrCurrentWord.word);
         });
 
         document.getElementById('lr-form').addEventListener('submit', (e) => {
@@ -2297,6 +2890,7 @@ function jsonResponse(obj) {
             sendWebhookEvent({
               competitionFormat: isPair ? 'PAIR' : 'SOLO',
               modeType: isPair ? 'Buddy Pair' : 'Solo',
+              moduleStage: 'Lightning Round (60s)',
               competitorId: active ? active.id : 'UNKNOWN',
               competitorLabel: active ? active.label : 'Unknown',
               playerName: active ? active.playerName : 'Player',
@@ -2312,7 +2906,7 @@ function jsonResponse(obj) {
             inputEl.value = '';
             pickLightningWord();
             updateLightningHUD();
-            if (lrCurrentWord) speakWord(lrCurrentWord.word);
+            if (lrCurrentWord) speakText(lrCurrentWord.word);
           } else {
             lrStreak = 0;
             state.streak = 0;
@@ -2480,7 +3074,6 @@ function jsonResponse(obj) {
         renderLeaderboard();
       }
 
-      // Copyable Code.gs Modal Setup
       function setupScriptModal() {
         const modal = document.getElementById('script-modal');
         document.getElementById('btn-open-script-modal').addEventListener('click', () => {
@@ -2524,8 +3117,17 @@ function jsonResponse(obj) {
 
       // Global Controls & Initialization
       document.getElementById('tab-spelling').addEventListener('click', () => setActiveMode('spelling'));
+      document.getElementById('tab-expressions').addEventListener('click', () => setActiveMode('expressions'));
       document.getElementById('tab-spontaneity').addEventListener('click', () => setActiveMode('spontaneity'));
+      document.getElementById('tab-club').addEventListener('click', () => setActiveMode('club'));
       document.getElementById('tab-lightning').addEventListener('click', () => setActiveMode('lightning'));
+
+      document.querySelectorAll('[data-jump-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-jump-mode');
+          if (mode) setActiveMode(mode);
+        });
+      });
 
       document.getElementById('select-active-competitor').addEventListener('change', (e) => {
         state.activeCompetitorId = e.target.value;
@@ -2566,6 +3168,7 @@ function jsonResponse(obj) {
         state.masteredIds = [];
         state.competitors = fresh.competitors;
         state.spontaneityEntries = [];
+        state.clubNotes = fresh.clubNotes;
         saveState();
 
         clearInterval(lrTimerId);
@@ -2584,8 +3187,10 @@ function jsonResponse(obj) {
 
         renderHUD();
         pickNextSpellingWord();
+        pickExpressionChallenge();
         pickSpontaneityWord();
         renderSpontaneityLog();
+        setupClubPrepMode();
         renderLeaderboard();
         setActiveMode('spelling');
         showToast('Session reset cleanly.');
@@ -2610,7 +3215,9 @@ function jsonResponse(obj) {
       setupCompetitionFormatControls();
       renderHUD();
       setupSpellingMode();
+      setupExpressionsMode();
       setupSpontaneityMode();
+      setupClubPrepMode();
       setupLightningMode();
       setupLeaderboard();
       setupScriptModal();
